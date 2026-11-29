@@ -3,6 +3,7 @@ import { reconcileCompensation } from "./execution.js";
 import { protectPortal, auditAccess } from "./access.js";
 import kernel from "./kernel.js";
 import { routeApi } from "./routes/api.js";
+import { umbrellaDomainApi } from "./routes/umbrella.js";
 import { telemetryStatsApi } from "./routes/telemetry.js";
 import { bemaxApi, compatibilityApi } from "./bemax.js";
 import { createEdgeRuntime } from "./runtime.js";
@@ -114,8 +115,10 @@ export default {
 
       const compat = path.startsWith("/api/bemax") || path.startsWith("/api/providers") || path.startsWith("/api/governor") || path.startsWith("/api/uss")
         ? await compatibilityApi(request, env) : null;
+      const domains = path === "/api/domains" || path.startsWith("/api/domains/")
+        ? await umbrellaDomainApi(request, env) : null;
       const upstream = path === "/api/session" ? Response.json(access)
-        : compat ?? (path.startsWith("/api/bemax")
+        : compat ?? domains ?? (path.startsWith("/api/bemax")
           ? (await bemaxApi(request, env)) ?? (await routeApi(request, env))
           : !path.startsWith("/api/") || path.startsWith("/api/kernel/")
             ? await kernel.fetch(request, env, ctx) : await routeApi(request, env));
