@@ -1,0 +1,6 @@
+/* Main BEEMAX HUD layout */
+.bemax-console--primary { min-height: calc(100vh - 80px); }
+.bemax-console--primary > .bemax-hud { height: min(720px, calc(100vh - 220px)); }
+@media (max-width: 700px) {
+  .bemax-console--primary > .bemax-hud { height: calc(100vh - 190px); }
+}
