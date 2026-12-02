@@ -1,5 +1,12 @@
 export interface Env {
   INTELLIGENCE_GATEWAY?: Fetcher;
+  BEEMAX_MODEL?: Fetcher;
+  BEEMAX_REASONING_PROVIDER?: string;
+  BEEMAX_REASONING_MODEL?: string;
+  BEEMAX_WORKERS_AI_BUDGET_USD?: string;
+  CLOUDFLARE_ACCOUNT_ID?: string;
+  CLOUDFLARE_API_TOKEN?: string;
+  BEEMAX_WEB_SEARCH?: Fetcher;
   INTELLIGENCE_PROVIDERS?: string;
   ICVS_EXECUTOR?: Fetcher;
   ICVS_PUBLISHER?: Fetcher;
@@ -9,6 +16,7 @@ export interface Env {
   DOWNLOADS?: Fetcher;
   DOWNLOADS_SECRET?: string;
   MARKETPLACE_ORIGIN?: string;
+  MARKETPLACE_DEMO_MODE?: string;
   STAFF_CREDENTIALS?: string;
   AUTOMATION_CREDENTIALS?: string;
   DEPARTMENT_CAPACITY?: string;

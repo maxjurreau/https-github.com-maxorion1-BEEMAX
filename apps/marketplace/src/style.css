@@ -189,3 +189,9 @@ footer small { color:#81907d; font-size:8px; letter-spacing:2px; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
 }
+
+.demo-command { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.demo-command input { flex: 1; min-width: 180px; }
+.demo-command label { white-space: nowrap; }
+
+.product-art img, .detail-art img { width: 100%; height: 100%; object-fit: cover; }

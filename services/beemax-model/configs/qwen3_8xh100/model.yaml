@@ -1,0 +1,11 @@
+upstream: Qwen/Qwen3-8B
+license: Apache-2.0
+context_tokens: 8192
+attn_implementation: flash_attention_2
+chat_template_options:
+  enable_thinking: false
+special_tokens:
+  - "<|icv_attest|>"
+  - "<|sim_trace|>"
+  - "<|lineage_ref|>"
+  - "<|max_core_event|>"

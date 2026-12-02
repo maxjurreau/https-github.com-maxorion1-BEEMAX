@@ -1,0 +1,8 @@
+# The repository retains its npm lockfile and install workflow.
+packages:
+  - apps/pages
+  - apps/worker
+  - apps/marketplace
+  - services/api-gateway
+  - max-core
+verifyDepsBeforeRun: false

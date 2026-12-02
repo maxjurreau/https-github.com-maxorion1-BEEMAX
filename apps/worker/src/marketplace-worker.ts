@@ -1,4 +1,6 @@
 import type { Env } from "./types";
+import { marketplaceConfig } from "./marketplace/config";
+import { catalogApi } from "./marketplace/catalog-api";
 import { marketplaceApi, reconcilePayments } from "./marketplace";
 import { handleWardrobeCheckout } from "./wardrobe-checkout";
 import {
@@ -56,7 +58,12 @@ export default {
       return Response.json({ error: "Not found" }, { status: 404, headers });
     try {
       let response: Response;
-      if (url.pathname === "/api/wardrobe/checkout") {
+      const demo = marketplaceConfig(env).demoMode;
+      if (demo && /^\/api\/(?:auth|account|orders|library|downloads|reviews|wardrobe\/checkout)(?:\/|$)/.test(url.pathname)) {
+        response = Response.json({ demoMode: true, error: "Customer services are unavailable in demo mode" }, { status: 403 });
+      } else if (url.pathname.startsWith("/api/marketplace/")) {
+        response = (await catalogApi(request, env))!;
+      } else if (url.pathname === "/api/wardrobe/checkout") {
         response = await handleWardrobeCheckout(request, env);
       } else if (url.pathname === "/api/downloads/resolve") {
         response = await resolveMarketplaceDownloadGrant(request, env);

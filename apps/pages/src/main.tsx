@@ -28,20 +28,27 @@ import TwinGraph from "./pages/TwinGraph";
 import ExecutionWorkers from "./pages/ExecutionWorkers";
 import MarketplaceOperations from "./pages/MarketplaceOperations";
 import GovernorHome from "./pages/GovernorHome";
-import BemaxHome from "./pages/BemaxHome";
-import { SpatialHUDPage } from "./pages/SpatialHUDPage";
+import BEEMAXHome from "./pages/BEEMAXHome";
+import Modules from "./pages/Modules";
+import Architect from "./pages/Architect";
+import UniverseMax from "./pages/UniverseMax";
+import { resolveHome, rolePolicy } from "./security/RolePolicy";
+import { BemaxSpatialHUD } from "./pages/BemaxSpatialHUD";
+import MaxSim from "./pages/MaxSim";
+import MaxSports from "./pages/MaxSports";
 import "./style.css";
 import "./hud.css";
+import "./bemax-console.css";
 import "./telemetry.css";
 
 function RoleHome() {
-  return <Navigate replace to={useGovernor().role === "Governor" ? "/portal/governor" : "/portal/ecosystem"} />;
+  return <Navigate replace to={resolveHome(useGovernor().role)} />;
 }
 function GovernorOnly({ children }: { children: React.ReactNode }) {
   return useGovernor().role === "Governor" ? children : <section className="panel"><h1>Governor access required</h1><Link to="/">Return to dashboard</Link></section>;
 }
-function AuthenticatedHUD() {
-  return <SpatialHUDPage />;
+function ArchitectOnly({ children }: { children: React.ReactNode }) {
+  return rolePolicy(useGovernor().role).canUseArchitect ? children : <section className="panel"><h1>Governor access required</h1><Link to="/">Return to dashboard</Link></section>;
 }
 function AuthenticatedPortal() {
   return <GovernorLayout><a href="#main-content" className="skip-link">Skip to content</a><Outlet /></GovernorLayout>;
@@ -50,11 +57,11 @@ function AuthenticatedPortal() {
 createRoot(document.getElementById("root")!).render(
   <StrictMode><BrowserRouter><Routes>
     <Route element={<AuthenticatedPortal />}>
-      <Route path="hud" element={<AuthenticatedHUD />} />
+      <Route path="hud" element={<BemaxSpatialHUD />} />
       <Route element={<MainLayout />}>
         <Route index element={<RoleHome />} />
         <Route path="portal/dashboard" element={<PortalDashboard />} />
-        <Route path="portal/bemax" element={<BemaxHome />} />
+        <Route path="portal/bemax" element={<BEEMAXHome />} />
         <Route path="portal/products" element={<Products />} />
         <Route path="portal/products/:id" element={<ProductDetail />} />
         <Route path="portal/pipeline" element={<Pipeline />} />
@@ -77,8 +84,14 @@ createRoot(document.getElementById("root")!).render(
         <Route path="portal/departments" element={<Departments />} />
         <Route path="portal/approvals" element={<Approvals />} />
         <Route path="portal/forecasting" element={<Forecasting />} />
+        <Route path="portal/max-sim" element={<MaxSim />} />
+        <Route path="portal/domains/max-sports" element={<MaxSports />} />
         <Route path="dashboard" element={<PortalDashboard />} />
-        <Route path="bemax" element={<BemaxHome />} />
+        <Route path="bemax" element={<BEEMAXHome />} />
+        <Route path="beemax" element={<BEEMAXHome />} />
+        <Route path="beemax/modules" element={<Modules />} />
+        <Route path="beemax/architect" element={<ArchitectOnly><Architect /></ArchitectOnly>} />
+        <Route path="beemax/universe" element={<UniverseMax />} />
         <Route path="portfolio" element={<Portfolio />} />
         <Route path="pipeline" element={<Pipeline />} />
         <Route path="products" element={<Products />} />

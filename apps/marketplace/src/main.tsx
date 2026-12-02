@@ -12,6 +12,7 @@ import {
 import { useApi } from "../../pages/src/hooks/useApi";
 import { request, post, price, type Item } from "./api";
 import { UnifiedHUD } from "./components/UnifiedHUD";
+import { DemoMarketplace } from "./components/DemoMarketplace";
 import "./style.css";
 
 const categories = [
@@ -624,6 +625,11 @@ function Creator() {
 }
 
 function App() {
+  const loadConfig = useCallback((signal: AbortSignal) => request<{ demoMode: boolean }>("/api/marketplace/config", { signal }), []);
+  const config = useApi(loadConfig);
+  if (config.loading) return <main><p role="status">Loading marketplace…</p></main>;
+  if (config.error || !config.data) return <main><p role="alert">Marketplace is temporarily unavailable.</p><button onClick={config.reload}>Try again</button></main>;
+  if (config.data.demoMode) return <DemoMarketplace />;
   return (
     <BrowserRouter>
       <a className="skip" href="#main">

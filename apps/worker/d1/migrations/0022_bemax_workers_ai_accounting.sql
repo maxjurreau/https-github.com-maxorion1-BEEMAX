@@ -1,0 +1,20 @@
+CREATE TABLE bemax_workers_ai_calls (
+  call_id TEXT PRIMARY KEY,
+  trace_id TEXT NOT NULL,
+  policy_version TEXT NOT NULL,
+  provider TEXT NOT NULL DEFAULT 'workers-ai-temp',
+  event_type TEXT NOT NULL DEFAULT 'bemax.workers_ai.call',
+  training_eligible INTEGER NOT NULL DEFAULT 0 CHECK (training_eligible = 0),
+  model TEXT NOT NULL,
+  provider_call_id TEXT,
+  status TEXT NOT NULL CHECK (status IN ('reserved', 'estimated', 'usage_unavailable', 'failed')),
+  reserved_nano_usd INTEGER NOT NULL CHECK (reserved_nano_usd > 0),
+  prompt_tokens INTEGER,
+  completion_tokens INTEGER,
+  total_tokens INTEGER,
+  estimated_cost_nano_usd INTEGER,
+  accounting_basis TEXT NOT NULL DEFAULT 'estimated_published_token_rate',
+  reconciled_cost_nano_usd INTEGER,
+  reconciled_at TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

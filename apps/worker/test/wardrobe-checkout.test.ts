@@ -53,7 +53,7 @@ async function checkout(cookie: string, items: unknown[], extra: Record<string, 
         },
       }),
     }),
-    { ...bindings, MARKETPLACE_ORIGIN: origin, ...extra } as Env,
+    { ...bindings, MARKETPLACE_ORIGIN: origin, MARKETPLACE_DEMO_MODE: "false", ...extra } as Env,
   );
 }
 

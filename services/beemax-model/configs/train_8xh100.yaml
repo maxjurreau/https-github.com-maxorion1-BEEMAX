@@ -1,0 +1,20 @@
+cluster:
+  num_gpus: 8
+  gpu_type: H100-80GB
+  mixed_precision: bf16
+  master_port: 29500
+model:
+  base_model: artifacts/models/Qwen3-8B
+  profile: configs/qwen3_8xh100/model.yaml
+paths:
+  cpt_data: artifacts/datasets/approved
+  sft_data: artifacts/datasets/approved
+  grpo_data: artifacts/datasets/approved
+  cpt_out: artifacts/checkpoints/beemax-v1-cpt
+  sft_out: artifacts/checkpoints/beemax-v1-sft
+  rl_out: artifacts/checkpoints/beemax-v1-rl
+  logs_dir: artifacts/logs/8xh100
+stages:
+  cpt: configs/qwen3_8xh100/cpt.yaml
+  sft: configs/qwen3_8xh100/sft.yaml
+  grpo: configs/qwen3_8xh100/grpo.yaml

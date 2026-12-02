@@ -1,4 +1,14 @@
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:2b6c9230646e2727ae445ccb49895eaf4372dd289e80c03c395bf27d3a8c3aa1 -->
+
 # Architecture
+
+## Kernel layers
+
+Hosts create a `Kernel` and supply any durable storage or external integrations. The kernel owns independent in-memory registries and exposes an ICV runtime, event bus, and message router through a shared context. See [Identity and registries](Kernel.md) and [Simulation provenance and replay](Provenance.md).
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 MAX-CORE provides contracts, state, events, simulation, runtime, storage, and adapters. `intelligence/` reserves a future platform-neutral policy boundary. No module imports Portal-OS1, MAX Games, MAX Media, or MAX Art.
 

@@ -1,12 +1,17 @@
 {
   "name": "max-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "files": [
     "dist",
     "docs",
     "README.md",
-    "storage/schema.sql"
+    "CHANGELOG.md",
+    "storage/schema.sql",
+    "db/schema.sql",
+    "db/record_feedback.sql",
+    "workers/outbox_relay.py",
+    "workers/requirements.txt"
   ],
   "exports": {
     ".": {

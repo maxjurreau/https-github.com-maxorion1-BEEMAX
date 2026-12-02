@@ -12,6 +12,9 @@ export default defineConfig({
             new URL("./max-core/storage/schema.sql", import.meta.url),
             "utf8",
           ),
+          TEST_MARKETPLACE_SEED: readFileSync(
+            new URL("./apps/worker/d1/marketplace-demo-seed.sql", import.meta.url), "utf8",
+          ),
           TEST_MIGRATIONS: await readD1Migrations(
             "./apps/worker/d1/migrations",
           ),

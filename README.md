@@ -98,7 +98,14 @@ The repository documentation is organized as follows:
 
 - `docs/architecture/README.md` — architecture overview and source-of-truth document set
 - `docs/PORTAL_OS1_ARCHITECTURE_AUTHORITY.md` — architecture authority and review criteria
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:79859a421816ebac53df99046d5d07dce12c9c305f74c8ec0167a72a6b93422e -->
+
 - `docs/architecture/provider-adapters.md` — provider contracts and lifecycle states
+- `docs/architecture/beemax-foundation-model.md` — direction for an owned BEEMAX model and its current gaps
+
+<!-- /coderabbit-ai-generated:v1 -->
 - `docs/architecture/simulation-models.md` — simulation registration and replay requirements
 - `docs/architecture/institute-policies.md` — governance and policy controls
 - `docs/architecture/deployment-readiness.md` — production readiness, secrets, monitoring, and recovery

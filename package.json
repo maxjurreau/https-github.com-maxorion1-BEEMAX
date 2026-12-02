@@ -6,7 +6,8 @@
     "apps/pages",
     "apps/worker",
     "max-core",
-    "apps/marketplace"
+    "apps/marketplace",
+    "services/api-gateway"
   ],
   "engines": {
     "node": ">=22.12.0"
