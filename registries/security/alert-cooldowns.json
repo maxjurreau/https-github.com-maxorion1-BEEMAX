@@ -1,0 +1,6 @@
+{
+  "authorization_failures": { "deduplicate": true, "cooldown_minutes": 10 },
+  "refresh_token_reuse": { "deduplicate": true, "cooldown_minutes": 60 },
+  "rate_limit_violations": { "deduplicate": true, "cooldown_minutes": 30 },
+  "failed_logins": { "deduplicate": true, "cooldown_minutes": 15 }
+}

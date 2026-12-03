@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beemax-model-pipeline"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.11,<3", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+data = ["pyarrow>=18,<26"]
+train = ["torch>=2.8,<2.10", "transformers==4.57.1", "datasets>=3,<5", "accelerate>=1.4,<2", "peft>=0.17,<0.19", "trl==0.24.0", "pyarrow>=18,<26"]
+qlora = ["bitsandbytes>=0.46,<0.50"]
+serve = ["fastapi>=0.115,<1", "httpx>=0.28,<0.29", "uvicorn>=0.34,<1"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+beemax-build-datasets = "beemax_data.build_datasets:main"
+beemax-cpt = "beemax_train.train_cpt:main"
+beemax-sft = "beemax_train.train_sft:main"
+beemax-grpo = "beemax_train.train_grpo:main"
+beemax-icv-bench = "beemax_eval.icv_bench:main"
+beemax-serve = "beemax_serve.server:main"
+
+[tool.setuptools]
+packages = ["beemax_schemas", "beemax_data", "beemax_train", "beemax_eval", "beemax_serve"]
+package-dir = {beemax_schemas = "schemas", beemax_data = "data", beemax_train = "train", beemax_eval = "eval", beemax_serve = "serve"}

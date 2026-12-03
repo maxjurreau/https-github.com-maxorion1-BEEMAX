@@ -4,7 +4,6 @@ import type { EmbeddingProvider } from "../embeddings/provider.js";
 import type { MemoryNode } from "../memory-graph/types.js";
 import type { MemoryRetrievalService } from "../retrieval/service.js";
 import type { RankedMemory } from "../embeddings/service.js";
-import { MemoryRanking } from "../embeddings/ranking.js";
 
 export interface CognitiveProvider {
   readonly id: string;
@@ -14,7 +13,6 @@ export interface CognitiveProvider {
 
 /** MAX-LLM facade: provider choice and vector retrieval stay behind replaceable interfaces. */
 export class MaxLLM {
-  private readonly ranking = new MemoryRanking();
   constructor(
     private readonly router: ProviderRouter,
     private readonly models: Partial<Record<ProviderTask, string>> = {},

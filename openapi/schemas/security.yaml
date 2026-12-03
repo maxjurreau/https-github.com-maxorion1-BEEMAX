@@ -1,0 +1,276 @@
+# coderabbit-ai-generated:v1
+SecurityAlert:
+  type: object
+  required:
+  - id
+  - category
+  - severity
+  - status
+  - count
+  - eventCount
+  - threshold
+  - firstSeen
+  - lastSeen
+  properties:
+    id:
+      type: string
+    category:
+      type: string
+    severity:
+      type: string
+      enum:
+      - warning
+      - critical
+    status:
+      type: string
+      enum:
+      - open
+      - acknowledged
+      - investigating
+      - resolved
+      - archived
+    count:
+      type: integer
+      minimum: 1
+    eventCount:
+      type: integer
+      minimum: 1
+    threshold:
+      type: integer
+      minimum: 1
+    firstSeen:
+      type: string
+    lastSeen:
+      type: string
+SecurityAuditEvent:
+  type: object
+  required:
+  - id
+  - type
+  - actor
+  - role
+  - resource
+  - details
+  - createdAt
+  properties:
+    id:
+      type: string
+    type:
+      type: string
+    actor:
+      type:
+      - string
+      - 'null'
+    role:
+      type:
+      - string
+      - 'null'
+    resource:
+      type:
+      - string
+      - 'null'
+    details:
+      type:
+      - string
+      - 'null'
+    createdAt:
+      type: string
+SecurityAuditPage:
+  type: object
+  required:
+  - items
+  - nextCursor
+  - hasMore
+  properties:
+    items:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/SecurityAuditEvent
+    nextCursor:
+      type:
+      - string
+      - 'null'
+    hasMore:
+      type: boolean
+AlertList:
+  type: object
+  required:
+  - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/SecurityAlert
+EscalationList:
+  type: object
+  required:
+  - items
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+SecuritySummary:
+  type: object
+  required:
+  - scope
+  - lastHour
+  - lastDay
+  - common
+  - events
+  - alerts
+  properties:
+    scope:
+      type: string
+    lastHour:
+      type: integer
+      minimum: 0
+    lastDay:
+      type: integer
+      minimum: 0
+    common:
+      type: array
+      items:
+        type: object
+    events:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/SecurityAuditEvent
+    alerts:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/SecurityAlert
+AlertActionRequest:
+  type: object
+  properties:
+    notes:
+      type: string
+      maxLength: 1000
+    assignedTo:
+      type: string
+      maxLength: 120
+ResolveAlertRequest:
+  type: object
+  required:
+  - resolutionNotes
+  properties:
+    resolutionNotes:
+      type: string
+      minLength: 1
+      maxLength: 5000
+AlertActionResult:
+  type: object
+  required:
+  - success
+  - status
+  properties:
+    success:
+      type: boolean
+    status:
+      type: string
+TopologyResponse:
+  type: object
+  required:
+  - schemaVersion
+  - nodes
+  - edges
+  - sampledAt
+  - counts
+  properties:
+    schemaVersion:
+      type: integer
+    nodes:
+      type: array
+      items:
+        type: object
+    edges:
+      type: array
+      items:
+        type: object
+    sampledAt:
+      type: string
+    counts:
+      type: object
+TopologyNodes:
+  type: object
+  properties:
+    nodes:
+      type: array
+      items:
+        type: object
+TopologyEdges:
+  type: object
+  properties:
+    edges:
+      type: array
+      items:
+        type: object
+Retention:
+  type: object
+  properties:
+    workflowHistoryDays:
+      type: integer
+    securityAuditDays:
+      type: integer
+    nextRunAt:
+      type:
+      - string
+      - 'null'
+      format: date-time
+SecurityMetricsResponse:
+  description: Planned metrics; current SecuritySummary reports observed API denials.
+  type: object
+  properties:
+    loginFailures:
+      type: integer
+      minimum: 0
+    tokenReuseEvents:
+      type: integer
+      minimum: 0
+    rateLimitViolations:
+      type: integer
+      minimum: 0
+    activeAlerts:
+      type: integer
+      minimum: 0
+TopologyNode:
+  type: object
+  properties:
+    id:
+      type: string
+    type:
+      type: string
+    status:
+      type: string
+TopologyEdge:
+  type: object
+  properties:
+    from:
+      type: string
+    to:
+      type: string
+    type:
+      type: string
+PlannedTopologyResponse:
+  type: object
+  properties:
+    nodes:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/TopologyNode
+    edges:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/TopologyEdge
+AssignAlertRequest:
+  type: object
+  required:
+  - assignedTo
+  properties:
+    assignedTo:
+      type: string
+      minLength: 1
+      maxLength: 120
+    notes:
+      type: string
+      maxLength: 1000

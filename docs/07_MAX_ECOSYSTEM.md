@@ -39,7 +39,15 @@ origin. Configure `.dev.vars` locally; never commit secrets. Existing published
 legacy products do not automatically appear in the marketplace without a verified
 release projection. There is no production seed or invented catalog data.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:4e3c183535c1a8099f95c57316a167f37c3bceca0bbdc3578bf9a9cf9c98d80b -->
+
 ## Staff authentication
+
+Published bootstrap credentials are accepted only on localhost outside production. Production staff must use configured credentials. This change takes effect only when deployed; configure a separate random `WORKFLOW_CURSOR_SIGNING_KEY` secret (at least 32 bytes) for signed workflow and security audit cursors. Page-number workflow history remains available without that key.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 The existing `GOVERNOR_API_TOKEN` remains a Governor credential. Add individually
 named staff credentials using the secret `STAFF_CREDENTIALS`, a JSON array:

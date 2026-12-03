@@ -1,133 +1,114 @@
-import {
-  useNavigate
-} from "react-router-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { chatBemax, createConversation, getConversationMessages, searchMemory, type BemaxMemory, type WebSource } from "../../api/bemax";
+import { parseIntent } from "../../bemax/routing/intent-parser";
+import { routePortalIntent } from "../../bemax/routing/portal-router";
+import { SportsGameForm } from "./SportsGameForm";
+import { useGovernor } from "../../layouts/GovernorLayout";
+import { BemaxMemoryPanel } from "./BemaxMemoryPanel";
+import { BemaxPromptInput } from "./BemaxPromptInput";
+import { BemaxResponsePanel } from "./BemaxResponsePanel";
+import { BemaxToolPanel, type BemaxToolStatus } from "./BemaxToolPanel";
 
-import {
-  useState
-} from "react";
-
-import {
-  parseIntent
-} from "../../bemax/routing/intent-parser";
-
-import {
-  routePortalIntent
-} from "../../bemax/routing/portal-router";
-
-import {
-  BemaxPromptInput
-} from "./BemaxPromptInput";
-
-import {
-  BemaxResponsePanel
-} from "./BemaxResponsePanel";
+interface ChatMessage { role: "user" | "assistant"; content: string; }
 
 export function BemaxHud() {
+  const navigate = useNavigate();
+  const { role } = useGovernor();
+  const [sportsForm, setSportsForm] = useState(false);
+  const [conversationId, setConversationId] = useState("");
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [response, setResponse] = useState("");
+  const [confidence, setConfidence] = useState<number>();
+  const [loading, setLoading] = useState(false);
+  const [webSearch, setWebSearch] = useState(false);
+  const [webSources, setWebSources] = useState<WebSource[]>();
+  const [error, setError] = useState("");
+  const [memories, setMemories] = useState<BemaxMemory[]>([]);
+  const [memoryLoading, setMemoryLoading] = useState(false);
+  const [memoryError, setMemoryError] = useState("");
+  const [activeTools, setActiveTools] = useState<BemaxToolStatus>("idle");
+  const [lastPrompt, setLastPrompt] = useState("");
+  const creation = useRef<Promise<{ id: string }> | null>(null);
 
-  const navigate =
-    useNavigate();
+  useEffect(() => {
+    let cancelled = false;
+    creation.current ??= createConversation();
+    creation.current.then(async ({ id }) => {
+      if (cancelled) return;
+      setConversationId(id);
+      const history = await getConversationMessages(id);
+      if (!cancelled) {
+        setMessages(history.flatMap((message): ChatMessage[] =>
+          message.role === "user" || message.role === "assistant"
+            ? [{ role: message.role, content: message.content }]
+            : []
+        ));
+      }
+    }).catch((cause: unknown) => {
+      if (!cancelled) setError(cause instanceof Error ? cause.message : "Unable to start a BEEMAX conversation.");
+    });
+    return () => { cancelled = true; };
+  }, []);
 
-  const [loading,
-    setLoading] =
-    useState(false);
-
-  const [response,
-    setResponse] =
-    useState("");
-
-  async function handlePrompt(
-    prompt: string
-  ) {
-
-    const intent =
-      parseIntent(
-        prompt
-      );
-
-    if (
-      intent.type ===
-      "navigate"
-    ) {
-
-      routePortalIntent(
-        intent.target,
-        navigate
-      );
-
-      setResponse(
-        `Opening ${intent.target}`
-      );
-
+  const handlePrompt = useCallback(async (prompt: string) => {
+    setError(""); setResponse(""); setConfidence(undefined); setWebSources(undefined); setLastPrompt(prompt);
+    const intent = parseIntent(prompt);
+    if (intent.type === "tool" && intent.target === "max-sports") {
+      if (role === "Governor") setSportsForm(true);
+      else setError("Governor permission required to create a sports game.");
       return;
     }
-
-    setLoading(true);
-
-    try {
-
-      const result =
-        await fetch(
-          "/api/bemax/chat",
-          {
-            method: "POST",
-
-            headers: {
-              "Content-Type":
-                "application/json"
-            },
-
-            body:
-              JSON.stringify({
-
-                conversationId:
-                  crypto.randomUUID(),
-
-                message:
-                  prompt
-              })
-          }
-        );
-
-      const json =
-        await result.json();
-
-      setResponse(
-        json.response ??
-        "No response"
-      );
-
-    } finally {
-
-      setLoading(false);
+    if (intent.type === "navigate" || intent.type === "simulate") {
+      const target = intent.type === "simulate" ? "max-sim" : intent.target;
+      if (!target) {
+        setError("BEEMAX could not determine a valid Portal destination.");
+        return;
+      }
+      setMessages((previous) => [...previous, { role: "user", content: prompt }, { role: "assistant", content: `Opening ${target === "max-sim" ? "MAX-SIM scenarios" : target}.` }]);
+      routePortalIntent(target, navigate);
+      return;
     }
-  }
+    if (!conversationId) { setError("BEEMAX is still creating your secure conversation. Please try again in a moment."); return; }
+
+    setLoading(true); setMemoryLoading(true); setMemoryError(""); setActiveTools("running");
+    setMessages((previous) => [...previous, { role: "user", content: prompt }]);
+    const memoryRequest = searchMemory(prompt).then((items) => { setMemories(items); }).catch((cause: unknown) => {
+      setMemoryError(cause instanceof Error ? cause.message : "Memory retrieval failed.");
+    }).finally(() => setMemoryLoading(false));
+    try {
+      const result = await chatBemax(conversationId, prompt, webSearch);
+      setResponse(result.response || "No response was returned.");
+      setConfidence(result.confidence);
+      setWebSources(result.webSources);
+      setActiveTools("completed");
+      setMessages((previous) => [...previous, { role: "assistant", content: result.response || "No response was returned." }]);
+      await memoryRequest;
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "BEEMAX could not complete the request.");
+      setActiveTools("failed");
+    } finally { setLoading(false); }
+  }, [conversationId, navigate, role, webSearch]);
+
+  const retryLast = useCallback(() => { if (lastPrompt && !loading) void handlePrompt(lastPrompt); }, [handlePrompt, lastPrompt, loading]);
 
   return (
-
-    <div
-      className="
-      bemax-hud
-    "
-    >
-
-      <BemaxPromptInput
-
-        loading={loading}
-
-        onSubmit={
-          handlePrompt
-        }
-
-      />
-
-      <BemaxResponsePanel
-
-        response={
-          response
-        }
-
-      />
-
-    </div>
+    <section className="bemax-hud" aria-label="BEEMAX command surface">
+      <header className="bemax-hud__heading"><div><span className="bemax-hud__eyebrow">PORTAL COMMAND SURFACE</span><h2>BEEMAX</h2></div>
+        <span className={`bemax-hud__connection ${conversationId ? "is-ready" : ""}`} aria-live="polite">{conversationId ? "SESSION READY" : "CONNECTING"}</span>
+      </header>
+      <BemaxPromptInput onSubmit={handlePrompt} loading={loading} />
+      <label className="bemax-web-option"><input type="checkbox" checked={webSearch} disabled={loading} onChange={(event) => setWebSearch(event.target.checked)} /> Search the web for answers (sends your question to the search service)</label>
+      {sportsForm && role === "Governor" && <SportsGameForm onClose={() => setSportsForm(false)} />}
+      <div className="bemax-hud__messages" role="log" aria-live="polite" aria-relevant="additions">
+        {messages.length === 0 && <p className="bemax-hud__empty">Ask BEEMAX to open a Portal workspace or answer a question.</p>}
+        {messages.map((message, index) => <article className={`bemax-hud__message is-${message.role}`} key={`${index}-${message.role}`}><span>{message.role === "user" ? "YOU" : "BEEMAX"}</span><p>{message.content}</p></article>)}
+      </div>
+      <BemaxResponsePanel response={response} confidence={confidence} evidence={memories} webSources={webSources} loading={loading} error={error} onRetry={retryLast} />
+      <div className="bemax-hud__support-panels"><BemaxMemoryPanel memories={memories} loading={memoryLoading} error={memoryError} /><BemaxToolPanel onStatus={setActiveTools} /></div>
+      <p className="bemax-hud__tool-status" aria-live="polite">Tool activity: {activeTools}</p>
+      <footer className="bemax-hud__footer">Navigation opens Portal pages. MAX-SIM loads a recorded scenario and does not start a new simulation.</footer>
+    </section>
   );
 }
+

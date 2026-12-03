@@ -1,0 +1,27 @@
+{
+  "id": "max-sport",
+  "name": "MAX SPORT",
+  "version": "1.0.0",
+  "status": "planned",
+  "type": "domain",
+  "owner": "governor",
+  "description": "Sports ecosystem",
+  "dependencies": [
+    "bemax",
+    "max-sim",
+    "max-compute"
+  ],
+  "services": [
+    "analytics",
+    "forecasting",
+    "recruiting"
+  ],
+  "permissions": [
+    "read",
+    "write",
+    "execute"
+  ],
+  "health": {
+    "status": "unknown"
+  }
+}

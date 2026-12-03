@@ -1,12 +1,14 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { api, setStaffToken } from "../api/client";
-type Role = "Governor" | "Admin" | "Operator" | "Read Only";
+import type { StaffRole as Role } from "../security/RolePolicy";
 const GovernorContext = createContext({
   token: "",
   role: "Read Only" as Role,
   setToken: (_value: string) => {},
 });
 export function GovernorLayout({ children }: { children: React.ReactNode }) {
+  const disablePortalLogin =
+    import.meta.env.VITE_DISABLE_PORTAL_LOGIN === "true" || import.meta.env.DEV;
   const [session, setSession] = useState<{
     token: string;
     id: string;
@@ -15,13 +17,13 @@ export function GovernorLayout({ children }: { children: React.ReactNode }) {
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const disablePortalLogin =
-    import.meta.env.VITE_DISABLE_PORTAL_LOGIN === "true" || import.meta.env.DEV;
+  const [initialising, setInitialising] = useState(disablePortalLogin);
 
   useEffect(() => {
     if (disablePortalLogin) {
       setSession({ token: "dev-bypass", id: "dev-bypass", role: "Governor" });
       setStaffToken("dev-bypass");
+      setInitialising(false);
     }
   }, [disablePortalLogin]);
 
@@ -50,7 +52,7 @@ export function GovernorLayout({ children }: { children: React.ReactNode }) {
       setBusy(false);
     }
   }
-  if (disablePortalLogin && !session) return <>{children}</>;
+  if (initialising) return <p role="status">Opening workspace…</p>;
   if (!session)
     return (
       <main className="portal-login">

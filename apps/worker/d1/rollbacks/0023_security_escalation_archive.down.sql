@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS _rollback_guard (ok INTEGER NOT NULL CHECK(ok=1));
+DELETE FROM _rollback_guard;
+INSERT INTO _rollback_guard SELECT CASE WHEN (SELECT COUNT(*) FROM security_escalations)=0 AND (SELECT COUNT(*) FROM workflow_history_archive)=0 AND (SELECT COUNT(*) FROM security_alerts)=0 THEN 1 ELSE 0 END;
+DROP TABLE _rollback_guard;
+DROP TRIGGER IF EXISTS security_escalation_audit;
+DROP INDEX IF EXISTS idx_security_alerts_status;
+DROP INDEX IF EXISTS idx_security_alerts_category;
+DROP INDEX IF EXISTS idx_security_alerts_last_seen;
+DROP TABLE security_escalations;
+DROP TABLE workflow_history_archive;
+ALTER TABLE security_alerts DROP COLUMN acknowledged_at;
+ALTER TABLE security_alerts DROP COLUMN archived_at;
+ALTER TABLE security_alerts DROP COLUMN created_at;
+DELETE FROM d1_migrations WHERE name='0023_security_escalation_archive.sql';

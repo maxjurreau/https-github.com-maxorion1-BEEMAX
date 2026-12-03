@@ -1,0 +1,19 @@
+{
+  "modules": [
+    "max-core",
+    "max-compute",
+    "bemax",
+    "max-sim",
+    "max-sport",
+    "max-media",
+    "max-games",
+    "max-finance",
+    "max-governance",
+    "max-law",
+    "max-private",
+    "max-quantum",
+    "max-physics",
+    "max-reality",
+    "max-virtual"
+  ]
+}

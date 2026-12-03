@@ -1,0 +1,263 @@
+# coderabbit-ai-generated:v1
+CreateICVRequest:
+  type: object
+  required:
+  - name
+  - role
+  - domain
+  properties:
+    name:
+      type: string
+    role:
+      type: string
+    domain:
+      type: string
+    supervisor:
+      type:
+      - string
+      - 'null'
+    description:
+      type:
+      - string
+      - 'null'
+    permissions:
+      type: array
+      items:
+        type: string
+    memoryScopes:
+      type: array
+      items:
+        type: string
+    toolAccess:
+      type: array
+      items:
+        type: string
+UpdateICVRequest:
+  type: object
+  properties:
+    name:
+      type: string
+    role:
+      type: string
+    domain:
+      type: string
+    status:
+      type: string
+      enum:
+      - inactive
+      - active
+      - suspended
+      - archived
+    supervisor:
+      type:
+      - string
+      - 'null'
+    description:
+      type:
+      - string
+      - 'null'
+    permissions:
+      type: array
+      items:
+        type: string
+    memoryScopes:
+      type: array
+      items:
+        type: string
+    toolAccess:
+      type: array
+      items:
+        type: string
+ICV:
+  type: object
+  properties:
+    id:
+      type: string
+    name:
+      type: string
+    role:
+      type: string
+    domain:
+      type: string
+    status:
+      type: string
+      enum:
+      - inactive
+      - active
+      - suspended
+      - archived
+    supervisor:
+      type:
+      - string
+      - 'null'
+    description:
+      type:
+      - string
+      - 'null'
+    permissions:
+      type: array
+      items:
+        type: string
+    memoryScopes:
+      type: array
+      items:
+        type: string
+    toolAccess:
+      type: array
+      items:
+        type: string
+    createdAt:
+      type: string
+      format: date-time
+    updatedAt:
+      type: string
+      format: date-time
+LifecycleEvent:
+  type: object
+  properties:
+    icvId:
+      type: string
+    previousStatus:
+      type:
+      - string
+      - 'null'
+    newStatus:
+      type: string
+    actor:
+      type: string
+    notes:
+      type:
+      - string
+      - 'null'
+    createdAt:
+      type: string
+      format: date-time
+IcvPage:
+  type: object
+  required:
+  - items
+  - hasMore
+  properties:
+    items:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/ICV
+    nextCursor:
+      type:
+      - string
+      - 'null'
+    hasMore:
+      type: boolean
+LifecyclePage:
+  type: object
+  required:
+  - items
+  - hasMore
+  properties:
+    items:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/LifecycleEvent
+    nextCursor:
+      type:
+      - string
+      - 'null'
+    hasMore:
+      type: boolean
+IcvMetrics:
+  type: object
+  properties:
+    active:
+      type: integer
+      minimum: 0
+    suspended:
+      type: integer
+      minimum: 0
+    archived:
+      type: integer
+      minimum: 0
+    assignmentsRunning:
+      type: integer
+      minimum: 0
+ICVMetricsResponse:
+  $ref: ../openapi.yaml#/components/schemas/IcvMetrics
+ReplaceICVRequest:
+  description: Proposed full administrative replacement.
+  type: object
+  required:
+  - name
+  - role
+  - domain
+  - status
+  properties:
+    name:
+      type: string
+    role:
+      type: string
+    domain:
+      type: string
+    status:
+      type: string
+      enum:
+      - inactive
+      - active
+      - suspended
+      - archived
+    supervisor:
+      type:
+      - string
+      - 'null'
+    description:
+      type:
+      - string
+      - 'null'
+    permissions:
+      type: array
+      items:
+        type: string
+    memoryScopes:
+      type: array
+      items:
+        type: string
+    toolAccess:
+      type: array
+      items:
+        type: string
+PatchICVRequest:
+  description: Proposed partial administrative update.
+  type: object
+  minProperties: 1
+  properties:
+    name:
+      type: string
+    role:
+      type: string
+    domain:
+      type: string
+    status:
+      type: string
+      enum:
+      - inactive
+      - active
+      - suspended
+      - archived
+    supervisor:
+      type:
+      - string
+      - 'null'
+    description:
+      type:
+      - string
+      - 'null'
+    permissions:
+      type: array
+      items:
+        type: string
+    memoryScopes:
+      type: array
+      items:
+        type: string
+    toolAccess:
+      type: array
+      items:
+        type: string

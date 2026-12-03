@@ -1,0 +1,714 @@
+# coderabbit-ai-generated:v1
+path_workflows:
+  get:
+    tags:
+    - Workflows
+    summary: List tracked workflows
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-required-permissions:
+    - workflow.manage
+    x-contract-test:
+      path: /workflows
+      status: 200
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/CursorParam
+    - $ref: ../openapi.yaml#/components/parameters/LimitParam
+    x-requires-pagination: true
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/WorkflowPage
+            example:
+              items:
+              - workflowId: wf-123
+                name: Sports scouting report
+                module: max-sport
+                status: queued
+                progress: 0
+                assignedIcvs: []
+                steps: []
+                createdAt: '2026-12-01T10:00:00Z'
+                correlationId: corr-123
+              nextCursor: null
+              hasMore: false
+      '400':
+        description: Invalid cursor or limit
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+    operationId: getWorkflows
+    description: Lists workflows in descending creation time and ID order. Cursor pages
+      require WORKFLOW_CURSOR_SIGNING_KEY when more results are available. Inserts ahead
+      of the cursor appear on a fresh traversal; the result is not a snapshot.
+    security:
+    - bearerAuth: []
+  post:
+    tags:
+    - Workflows
+    summary: Create a draft workflow
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows
+      status: 400
+      body: {}
+    responses:
+      '400':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '201':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Workflow
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/CreateWorkflowRequest
+          example:
+            name: Sports scouting report
+            module: max-sport
+            workflow: report-generation
+    operationId: postWorkflows
+    description: Create a draft workflow.
+    security:
+    - bearerAuth: []
+path_workflows_create:
+  post:
+    tags:
+    - Workflows
+    summary: Create a draft workflow
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/create
+      status: 400
+      body: {}
+    responses:
+      '400':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '201':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Workflow
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/WorkflowExample
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/CreateWorkflowRequest
+          example:
+            name: Sports scouting report
+            module: max-sport
+            workflow: report-generation
+    operationId: postWorkflowsCreate
+    description: Create a draft workflow.
+    security:
+    - bearerAuth: []
+path_workflows_workflowId:
+  parameters:
+  - name: workflowId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  get:
+    tags:
+    - Workflows
+    summary: Get workflow
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/missing
+      status: 404
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Workflow
+      '400':
+        description: Invalid workflow ID
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '404':
+        description: Workflow not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+    operationId: getWorkflowsWorkflowId
+    description: Get workflow.
+    x-required-permissions:
+    - workflow.manage
+    security:
+    - bearerAuth: []
+  put:
+    operationId: putWorkflowsWorkflowId
+    summary: Replace a workflow
+    tags:
+    - Workflows
+    description: Proposed only. Lifecycle transitions remain enforced; execution states
+      require the future executor.
+    x-implementation-status: planned
+    x-required-permissions:
+    - workflow.manage
+    security:
+    - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/ReplaceWorkflowRequest
+          examples:
+            replace:
+              value:
+                name: Sportsbook Analysis
+                module: max-sport
+                status: running
+                progress: 50
+                assignedIcvs:
+                - research-icv
+                - analysis-icv
+    responses:
+      '200':
+        description: Proposed workflow response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Workflow
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/WorkflowExample
+  patch:
+    operationId: patchWorkflowsWorkflowId
+    summary: Partially update a workflow
+    tags:
+    - Workflows
+    description: Proposed only. Lifecycle transitions remain enforced; execution states
+      require the future executor.
+    x-implementation-status: planned
+    x-required-permissions:
+    - workflow.manage
+    security:
+    - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/PatchWorkflowRequest
+          examples:
+            progressUpdate:
+              value:
+                progress: 75
+            statusUpdate:
+              value:
+                status: review
+            assignmentUpdate:
+              value:
+                assignedIcvs:
+                - research-icv
+                - analysis-icv
+                - writer-icv
+    responses:
+      '200':
+        description: Proposed workflow response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Workflow
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/WorkflowExample
+path_workflows_history:
+  get:
+    tags:
+    - Workflows
+    summary: List historical workflows
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/history
+      status: 200
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/WorkflowHistoryPage
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/WorkflowHistoryExample
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+    description: Historical current states plus workflows with failed attempts, ordered
+      by createdAt DESC and workflowId DESC. A cursor uses those fields, is signed
+      and bound to status/module filters. Inserts ahead of a cursor are not included
+      in later pages; this is not snapshot pagination.
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/CursorParam
+    - $ref: ../openapi.yaml#/components/parameters/LimitParam
+    - name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 10000
+    - name: pageSize
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+    - name: status
+      in: query
+      schema:
+        $ref: ../openapi.yaml#/components/schemas/WorkflowStatus
+    - name: module
+      in: query
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 120
+    x-required-permissions:
+    - workflow.history.read
+    operationId: getWorkflowsHistory
+    x-requires-pagination: true
+    security:
+    - bearerAuth: []
+path_workflows_history_workflowId:
+  parameters:
+  - name: workflowId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  get:
+    tags:
+    - Workflows
+    summary: Get workflow and transition history
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/history/missing
+      status: 404
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/WorkflowDetail
+    x-required-permissions:
+    - workflow.history.detail
+    operationId: getWorkflowsHistoryWorkflowId
+    description: Get workflow and transition history.
+    security:
+    - bearerAuth: []
+path_workflows_queue_workflowId:
+  parameters:
+  - name: workflowId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    tags:
+    - Workflows
+    summary: Queue a workflow
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/queue/missing
+      status: 404
+      body: {}
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/WorkflowActionResult
+    operationId: postWorkflowsQueueWorkflowId
+    description: Queue a workflow.
+    security:
+    - bearerAuth: []
+path_workflows_cancel_workflowId:
+  parameters:
+  - name: workflowId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    tags:
+    - Workflows
+    summary: Cancel a workflow
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/cancel/missing
+      status: 404
+      body: {}
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/WorkflowActionResult
+    operationId: postWorkflowsCancelWorkflowId
+    description: Cancel a workflow.
+    security:
+    - bearerAuth: []
+path_workflows_archive_workflowId:
+  parameters:
+  - name: workflowId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    tags:
+    - Workflows
+    summary: Archive a workflow
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/archive/missing
+      status: 404
+      body: {}
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/WorkflowActionResult
+    operationId: postWorkflowsArchiveWorkflowId
+    description: Archive a workflow.
+    security:
+    - bearerAuth: []
+path_workflows_requeue_workflowId:
+  parameters:
+  - name: workflowId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    tags:
+    - Workflows
+    summary: Requeue a workflow
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/requeue/missing
+      status: 404
+      body:
+        reason: dependency restored
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/WorkflowActionResult
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/WorkflowRequeueResponse
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/RequeueWorkflowRequest
+          example:
+            reason: dependency restored
+          examples:
+            synthetic:
+              $ref: ../openapi.yaml#/components/examples/WorkflowRequeueExample
+    x-required-permissions:
+    - workflow.requeue
+    operationId: postWorkflowsRequeueWorkflowId
+    description: Requeue a workflow.
+    security:
+    - bearerAuth: []
+path_workflows_security:
+  get:
+    tags:
+    - Workflows
+    summary: Read security summary
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/security
+      status: 200
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/SecuritySummary
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+    operationId: getWorkflowsSecurity
+    description: Read security summary.
+    security:
+    - bearerAuth: []
+path_workflows_metrics:
+  get:
+    tags:
+    - Workflows
+    summary: Workflow metrics
+    description: Proposed contract. This route is not implemented.
+    x-implementation-status: planned
+    x-required-role: Governor
+    responses:
+      '200':
+        description: Proposed success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/WorkflowMetricsResponse
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/WorkflowMetricsExample
+    operationId: getWorkflowsMetrics
+    security:
+    - bearerAuth: []

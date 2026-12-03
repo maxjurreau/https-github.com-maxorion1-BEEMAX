@@ -10,17 +10,18 @@ import { ContextReasoner } from "../bemax/reasoning/context-reasoner.js";
 import { BemaxRuntime } from "../bemax/runtime/engine.js";
 import type { LLMProvider } from "../bemax/providers/provider.js";
 import { providerConfig, routeProvider } from "../providers.js";
+import { searchWeb } from "../bemax/web/search.js";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 class PortalRoutedLLMProvider implements LLMProvider {
   readonly name = "portal-provider-router";
-  constructor(private readonly env: Env, private readonly model: string, private readonly capability: string) {}
+  constructor(private readonly env: Env, private readonly model: string, private readonly capability: string, private readonly requiredProviderId?: string, private readonly lineage?: { actorId: string; conversationId: string }) {}
 
   async chat(prompt: string): Promise<string> {
     const result = await routeProvider(this.env, this.capability, this.model, {
       messages: [{ role: "user", content: prompt }],
-    }, crypto.randomUUID());
+    }, crypto.randomUUID(), this.requiredProviderId, this.lineage);
     if (typeof result.output === "string") return result.output;
     if (result.output && typeof result.output === "object" && "text" in result.output && typeof result.output.text === "string") return result.output.text;
     throw new Error("Configured inference provider returned no text output");
@@ -40,31 +41,42 @@ export async function handleBemaxChat(request: Request, env: Env): Promise<Respo
   let body: Record<string, unknown>;
   try { body = await readObject(request); } catch { return json({ error: "Expected a valid JSON object" }, 400); }
   if (typeof body.conversationId !== "string" || !body.conversationId.trim() || body.conversationId.length > 200 ||
-    typeof body.message !== "string" || !body.message.trim() || body.message.length > 20_000) {
+    typeof body.message !== "string" || !body.message.trim() || body.message.length > 20_000 ||
+    (body.webSearch !== undefined && typeof body.webSearch !== "boolean")) {
     return json({ error: "conversationId and message are required" }, 400);
   }
 
   const configs = providerConfig(env);
-  const configured = configs.find((provider) => provider.enabled && provider.credentialConfigured && provider.models.length &&
-    (provider.capabilities.includes("reasoning") || provider.capabilities.includes("chat")));
-  if (!configured || !env.INTELLIGENCE_GATEWAY) return json({ error: "No reasoning provider is configured" }, 503);
+  const configured = env.BEEMAX_REASONING_PROVIDER === "workers-ai"
+    ? configs.find((provider) => provider.type === "workers-ai")
+    : configs.find((provider) => provider.type === "beemax") ??
+      configs.find((provider) => provider.enabled && provider.credentialConfigured && provider.models.length &&
+        (provider.capabilities.includes("reasoning") || provider.capabilities.includes("chat")));
+  if (!configured || !configured.enabled || !configured.credentialConfigured ||
+    !(configured.capabilities.includes("reasoning") || configured.capabilities.includes("chat")) ||
+    (configured.type === "workers-ai" ? false : configured.type === "beemax" ? !env.BEEMAX_MODEL : !env.INTELLIGENCE_GATEWAY))
+    return json({ error: "No reasoning provider is configured" }, 503);
 
   try {
     const conversationRepository = new ConversationRepository(env.DB);
     const conversation = await conversationRepository.get(body.conversationId, identity.id);
     if (!conversation) return json({ error: "Conversation not found" }, 404);
+    const webSources = body.webSearch === true ? await searchWeb(env, body.message) : [];
+    const recentHistory = await conversationRepository.messages(conversation.id, identity.id, 6);
 
     const graph = new MemoryGraph(env.DB);
     const memoryRepository = new D1MemoryRepository(env.DB);
     const retrieval = new MemoryRetrievalService(memoryRepository);
     const memories = await retrieval.retrieve(body.message, identity.id, 100);
     const provider = new PortalRoutedLLMProvider(env, configured.models[0]!,
-      configured.capabilities.includes("reasoning") ? "reasoning" : "chat");
+      configured.capabilities.includes("reasoning") ? "reasoning" : "chat",
+      configured.type === "beemax" || configured.type === "workers-ai" ? configured.id : undefined,
+      { actorId: identity.id, conversationId: conversation.id });
     const reasoner = new ContextReasoner(provider);
     const runtime = new BemaxRuntime(reasoner, new MemoryConsolidator(identity.id));
 
     await conversationRepository.append({ conversationId: conversation.id, ownerId: identity.id, role: "user", content: body.message });
-    const result = await runtime.process({ conversationId: conversation.id, message: body.message }, memories);
+    const result = await runtime.process({ conversationId: conversation.id, message: body.message }, memories, webSources, recentHistory);
 
     // Persist only the memories derived by this turn and then link them within this owner's graph.
     const history = await conversationRepository.messages(conversation.id, identity.id, 2);
@@ -78,8 +90,8 @@ export async function handleBemaxChat(request: Request, env: Env): Promise<Respo
     // Existing graph records are durable; generated link candidates are intentionally omitted here because
     // addNode assigns canonical persisted IDs distinct from the consolidator's temporary candidate IDs.
     await conversationRepository.append({ conversationId: conversation.id, ownerId: identity.id, role: "assistant",
-      content: result.response, metadata: { confidence: result.confidence, memoriesUsed: result.memoriesUsed } });
-    return json(result);
+      content: result.response, metadata: { confidence: result.confidence, memoriesUsed: result.memoriesUsed, ...(webSources.length ? { webSources } : {}) } });
+    return json(body.webSearch === true ? { ...result, webSources } : result);
   } catch (error) {
     const message = error instanceof Error ? error.message : "BEMAX request failed";
     return json({ error: message }, 503);

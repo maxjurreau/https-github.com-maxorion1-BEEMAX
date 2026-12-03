@@ -1,0 +1,60 @@
+# coderabbit-ai-generated:v1
+AssignmentRequest:
+  type: object
+  required:
+  - workflowId
+  - icvId
+  properties:
+    workflowId:
+      type: string
+    icvId:
+      type: string
+    reason:
+      type: string
+Assignment:
+  type: object
+  properties:
+    assignmentId:
+      type: string
+    workflowId:
+      type: string
+    icvId:
+      type: string
+    reason:
+      type: string
+    status:
+      type: string
+      enum:
+      - assigned
+      - accepted
+      - running
+      - completed
+      - failed
+    assignedAt:
+      type: string
+      format: date-time
+AssignmentPage:
+  type: object
+  required:
+  - items
+  - hasMore
+  properties:
+    items:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/Assignment
+    nextCursor:
+      type:
+      - string
+      - 'null'
+    hasMore:
+      type: boolean
+AssignmentHistoryPage:
+  allOf:
+  - $ref: ../openapi.yaml#/components/schemas/CursorPage
+  - type: object
+    properties:
+      items:
+        type: array
+        items:
+          $ref: ../openapi.yaml#/components/schemas/Assignment

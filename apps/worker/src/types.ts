@@ -1,6 +1,15 @@
 export interface Env {
   INTELLIGENCE_GATEWAY?: Fetcher;
+  BEEMAX_MODEL?: Fetcher;
+  BEEMAX_WEB_SEARCH?: Fetcher;
   INTELLIGENCE_PROVIDERS?: string;
+  BEEMAX_REASONING_PROVIDER?: string;
+  BEEMAX_REASONING_MODEL?: string;
+  BEEMAX_DAILY_FREE_NEURON_LIMIT?: string;
+  BEEMAX_MAX_BILLED_USD?: string;
+  BEEMAX_POLICY_VERSION?: string;
+  CLOUDFLARE_ACCOUNT_ID?: string;
+  CLOUDFLARE_API_TOKEN?: string;
   ICVS_EXECUTOR?: Fetcher;
   ICVS_PUBLISHER?: Fetcher;
   ICVS_COMPENSATOR?: Fetcher;
@@ -19,6 +28,7 @@ export interface Env {
   MICROKERNEL_ACTOR?: DurableObjectNamespace;
   ALLOWED_ORIGINS?: string;
   GOVERNOR_API_TOKEN?: string;
+  WORKFLOW_CURSOR_SIGNING_KEY?: string;
   CF_STREAM_ACCOUNT_ID?: string;
   CF_STREAM_VIDEO_UID?: string;
   CF_STREAM_CUSTOMER_CODE?: string;

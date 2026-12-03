@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "status": "implemented-in-working-tree",
+  "authentication": "Configured Governor staff credential; published bootstrap tokens are rejected remotely for these endpoints.",
+  "endpoints": {
+    "create": "POST /api/workflows/create",
+    "list": "GET /api/workflows?limit=25&cursor=...",
+    "history": "GET /api/workflows/history?page=1&pageSize=25 or ?limit=25&cursor=...",
+    "detail": "GET /api/workflows/history/:workflowId",
+    "queue": "POST /api/workflows/queue/:workflowId",
+    "cancel": "POST /api/workflows/cancel/:workflowId",
+    "archive": "POST /api/workflows/archive/:workflowId",
+    "requeue": "POST /api/workflows/requeue/:workflowId (JSON body: reason, 1\u2013500 characters)",
+    "securitySummary": "GET /api/workflows/security",
+    "workflowDetail": "GET /api/workflows/:workflowId"
+  },
+  "pagination": {
+    "defaultSize": 25,
+    "maximumSize": 100,
+    "oversizedLimitBehavior": "cap effective limit at 100",
+    "cursorSigningSecret": "WORKFLOW_CURSOR_SIGNING_KEY",
+    "cursorSigningSecretMinimumBytes": 32,
+    "cursorFilters": [
+      "status",
+      "module"
+    ],
+    "ordering": [
+      "created_at DESC",
+      "workflow_id DESC"
+    ],
+    "scope": "workflow list and history (separate signed cursors)"
+  },
+  "notes": [
+    "Only the declared report-generation workflow for max-sport can be created.",
+    "State changes and audit events are written atomically to D1; requeue preserves failed attempts.",
+    "No endpoint starts or completes ICV execution; workflow state is not proof of execution.",
+    "Page-based history works without a signing key; cursor-based pagination fails closed when a cursor is required and the key is missing.",
+    "Authentication, session revocation and role migration require further work before production use.",
+    "The workflow list returns {items, nextCursor, hasMore}; clients expecting an array must update."
+  ]
+}

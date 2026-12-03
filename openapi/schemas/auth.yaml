@@ -1,0 +1,46 @@
+# coderabbit-ai-generated:v1
+LoginRequest:
+  type: object
+  required:
+  - email
+  - password
+  properties:
+    email:
+      type: string
+      format: email
+    password:
+      type: string
+      minLength: 1
+LoginResponse:
+  type: object
+  required:
+  - accessToken
+  - refreshToken
+  - expiresIn
+  properties:
+    accessToken:
+      type: string
+    refreshToken:
+      type: string
+    expiresIn:
+      type: integer
+    role:
+      type: string
+    permissions:
+      type: array
+      items:
+        type: string
+RefreshRequest:
+  type: object
+  required:
+  - refreshToken
+  properties:
+    refreshToken:
+      type: string
+RevokeRequest:
+  type: object
+  required:
+  - sessionId
+  properties:
+    sessionId:
+      type: string

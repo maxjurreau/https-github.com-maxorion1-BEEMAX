@@ -1,0 +1,10 @@
+{
+  "status": "partial",
+  "note": "Rollbacks are manual, guarded against data loss, and must be applied in descending order after stopping writers. Older migrations 0001-0020 do not yet have verified rollback scripts.",
+  "migrations": [
+    { "version": "0021", "up": "migrations/0021_workflow_history.sql", "down": "rollbacks/0021_workflow_history.down.sql" },
+    { "version": "0022", "up": "migrations/0022_security_audit.sql", "down": "rollbacks/0022_security_audit.down.sql" },
+    { "version": "0023", "up": "migrations/0023_security_escalation_archive.sql", "down": "rollbacks/0023_security_escalation_archive.down.sql" },
+    { "version": "0024", "up": "migrations/0024_icv_registry_foundation.sql", "down": "rollbacks/0024_icv_registry_foundation.down.sql" }
+  ]
+}

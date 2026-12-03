@@ -1,0 +1,14 @@
+learning_rate: 0.000002
+num_train_epochs: 1
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+num_generations: 8
+max_prompt_length: 4096
+max_completion_length: 2048
+bf16: true
+gradient_checkpointing: true
+beta: 0.04
+logging_steps: 10
+save_strategy: steps
+save_steps: 100
+eval_strategy: "no"  # Release evaluation is a separate held-out job.

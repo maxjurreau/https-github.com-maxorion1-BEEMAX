@@ -1,0 +1,8 @@
+{
+  "status": "proposed",
+  "workflow_history_days": 365,
+  "security_audit_days": 730,
+  "security_alert_days": 365,
+  "rate_limit_days": 30,
+  "revoked_token_days": 180
+}

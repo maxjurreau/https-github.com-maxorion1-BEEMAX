@@ -1,0 +1,546 @@
+# coderabbit-ai-generated:v1
+openapi: 3.1.0
+info:
+  title: Portal-OS API
+  version: 1.0.0
+  description: Implemented workflow and security APIs, the existing ICV host API,
+    and explicitly marked planned authentication, ICV governance, assignment and Governor
+    APIs. Planned operations and permission labels are proposals, not implemented
+    endpoints or grants.
+servers:
+- url: /api
+security:
+- bearerAuth: []
+tags:
+- name: Authentication
+  description: Planned session endpoints.
+- name: Workflows
+  description: Workflow state and history.
+- name: ICVs
+  description: Existing runtime and proposed administrative registry.
+- name: Assignments
+  description: Proposed assignment APIs.
+- name: Security
+  description: Security operations and audit.
+- name: Governor
+  description: Governor views and proposed operations.
+paths:
+  /workflows:
+    $ref: ./paths/workflows.yaml#/path_workflows
+  /workflows/create:
+    $ref: ./paths/workflows.yaml#/path_workflows_create
+  /workflows/{workflowId}:
+    $ref: ./paths/workflows.yaml#/path_workflows_workflowId
+  /workflows/history:
+    $ref: ./paths/workflows.yaml#/path_workflows_history
+  /workflows/history/{workflowId}:
+    $ref: ./paths/workflows.yaml#/path_workflows_history_workflowId
+  /workflows/queue/{workflowId}:
+    $ref: ./paths/workflows.yaml#/path_workflows_queue_workflowId
+  /workflows/cancel/{workflowId}:
+    $ref: ./paths/workflows.yaml#/path_workflows_cancel_workflowId
+  /workflows/archive/{workflowId}:
+    $ref: ./paths/workflows.yaml#/path_workflows_archive_workflowId
+  /workflows/requeue/{workflowId}:
+    $ref: ./paths/workflows.yaml#/path_workflows_requeue_workflowId
+  /workflows/security:
+    $ref: ./paths/workflows.yaml#/path_workflows_security
+  /security/alerts:
+    $ref: ./paths/security.yaml#/path_security_alerts
+  /security/escalations:
+    $ref: ./paths/security.yaml#/path_security_escalations
+  /security/metrics:
+    $ref: ./paths/security.yaml#/path_security_metrics
+  /security/audit:
+    $ref: ./paths/security.yaml#/path_security_audit
+  /security/export:
+    $ref: ./paths/security.yaml#/path_security_export
+  /security/alerts/{id}:
+    $ref: ./paths/security.yaml#/path_security_alerts_id
+  /security/alerts/{id}/acknowledge:
+    $ref: ./paths/security.yaml#/path_security_alerts_id_acknowledge
+  /security/alerts/{id}/assign:
+    $ref: ./paths/security.yaml#/path_security_alerts_id_assign
+  /security/alerts/{id}/investigate:
+    $ref: ./paths/security.yaml#/path_security_alerts_id_investigate
+  /security/alerts/{id}/resolve:
+    $ref: ./paths/security.yaml#/path_security_alerts_id_resolve
+  /security/alerts/{id}/archive:
+    $ref: ./paths/security.yaml#/path_security_alerts_id_archive
+  /icvs:
+    $ref: ./paths/icvs.yaml#/path_icvs
+  /icvs/{icvId}:
+    $ref: ./paths/icvs.yaml#/path_icvs_icvId
+  /icvs/{icvId}/activate:
+    $ref: ./paths/icvs.yaml#/path_icvs_icvId_activate
+  /icvs/{icvId}/suspend:
+    $ref: ./paths/icvs.yaml#/path_icvs_icvId_suspend
+  /icvs/{icvId}/archive:
+    $ref: ./paths/icvs.yaml#/path_icvs_icvId_archive
+  /icvs/{icvId}/lifecycle:
+    $ref: ./paths/icvs.yaml#/path_icvs_icvId_lifecycle
+  /assignments:
+    $ref: ./paths/assignments.yaml#/path_assignments
+  /assignments/{assignmentId}:
+    $ref: ./paths/assignments.yaml#/path_assignments_assignmentId
+  /assignments/{assignmentId}/accept:
+    $ref: ./paths/assignments.yaml#/path_assignments_assignmentId_accept
+  /assignments/{assignmentId}/start:
+    $ref: ./paths/assignments.yaml#/path_assignments_assignmentId_start
+  /assignments/{assignmentId}/complete:
+    $ref: ./paths/assignments.yaml#/path_assignments_assignmentId_complete
+  /assignments/{assignmentId}/fail:
+    $ref: ./paths/assignments.yaml#/path_assignments_assignmentId_fail
+  /auth/login:
+    $ref: ./paths/auth.yaml#/path_auth_login
+  /auth/refresh:
+    $ref: ./paths/auth.yaml#/path_auth_refresh
+  /auth/revoke:
+    $ref: ./paths/auth.yaml#/path_auth_revoke
+  /governor/dashboard:
+    $ref: ./paths/governor.yaml#/path_governor_dashboard
+  /governor/security:
+    $ref: ./paths/governor.yaml#/path_governor_security
+  /governor/topology:
+    $ref: ./paths/governor.yaml#/path_governor_topology
+  /topology/nodes:
+    $ref: ./paths/governor.yaml#/path_topology_nodes
+  /topology/edges:
+    $ref: ./paths/governor.yaml#/path_topology_edges
+  /workflows/metrics:
+    $ref: ./paths/workflows.yaml#/path_workflows_metrics
+  /icvs/metrics:
+    $ref: ./paths/icvs.yaml#/path_icvs_metrics
+  /assignments/history:
+    $ref: ./paths/assignments.yaml#/path_assignments_history
+  /security/retention:
+    $ref: ./paths/security.yaml#/path_security_retention
+  /security/retention/run:
+    $ref: ./paths/security.yaml#/path_security_retention_run
+  /topology:
+    $ref: ./paths/governor.yaml#/path_topology
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Current staff credentials are opaque bearer tokens; JWT sessions
+        are planned.
+  parameters:
+    CursorParam:
+      name: cursor
+      in: query
+      required: false
+      description: Signed, opaque cursor bound to the active filters.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 2048
+    LimitParam:
+      name: limit
+      in: query
+      required: false
+      description: Requests up to 99999 are accepted; the effective page size is capped
+        at 100.
+      x-effective-maximum: 100
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 99999
+        default: 25
+  schemas:
+    CreateICVRequest:
+      $ref: ./schemas/icv.yaml#/CreateICVRequest
+    UpdateICVRequest:
+      $ref: ./schemas/icv.yaml#/UpdateICVRequest
+    ICV:
+      $ref: ./schemas/icv.yaml#/ICV
+    AssignmentRequest:
+      $ref: ./schemas/assignment.yaml#/AssignmentRequest
+    Assignment:
+      $ref: ./schemas/assignment.yaml#/Assignment
+    LifecycleEvent:
+      $ref: ./schemas/icv.yaml#/LifecycleEvent
+    IcvPage:
+      $ref: ./schemas/icv.yaml#/IcvPage
+    AssignmentPage:
+      $ref: ./schemas/assignment.yaml#/AssignmentPage
+    LifecyclePage:
+      $ref: ./schemas/icv.yaml#/LifecyclePage
+    CursorPage:
+      $ref: ./schemas/pagination.yaml#/CursorPage
+    ErrorResponse:
+      $ref: ./schemas/errors.yaml#/ErrorResponse
+    ValidationError:
+      $ref: ./schemas/errors.yaml#/ValidationError
+    WorkflowStatus:
+      $ref: ./schemas/workflow.yaml#/WorkflowStatus
+    Workflow:
+      $ref: ./schemas/workflow.yaml#/Workflow
+    WorkflowHistoryPage:
+      $ref: ./schemas/workflow.yaml#/WorkflowHistoryPage
+    WorkflowDetail:
+      $ref: ./schemas/workflow.yaml#/WorkflowDetail
+    WorkflowHistoryEntry:
+      $ref: ./schemas/workflow.yaml#/WorkflowHistoryEntry
+    WorkflowActionResult:
+      $ref: ./schemas/workflow.yaml#/WorkflowActionResult
+    CreateWorkflowRequest:
+      $ref: ./schemas/workflow.yaml#/CreateWorkflowRequest
+    RequeueWorkflowRequest:
+      $ref: ./schemas/workflow.yaml#/RequeueWorkflowRequest
+    ApiError:
+      $ref: ./schemas/errors.yaml#/ApiError
+    AuthorizationError:
+      $ref: ./schemas/errors.yaml#/AuthorizationError
+    RuntimeUnavailable:
+      $ref: ./schemas/errors.yaml#/RuntimeUnavailable
+    SecurityAlert:
+      $ref: ./schemas/security.yaml#/SecurityAlert
+    SecurityAuditEvent:
+      $ref: ./schemas/security.yaml#/SecurityAuditEvent
+    SecurityAuditPage:
+      $ref: ./schemas/security.yaml#/SecurityAuditPage
+    AlertList:
+      $ref: ./schemas/security.yaml#/AlertList
+    EscalationList:
+      $ref: ./schemas/security.yaml#/EscalationList
+    SecuritySummary:
+      $ref: ./schemas/security.yaml#/SecuritySummary
+    AlertActionRequest:
+      $ref: ./schemas/security.yaml#/AlertActionRequest
+    ResolveAlertRequest:
+      $ref: ./schemas/security.yaml#/ResolveAlertRequest
+    AlertActionResult:
+      $ref: ./schemas/security.yaml#/AlertActionResult
+    LoginRequest:
+      $ref: ./schemas/auth.yaml#/LoginRequest
+    LoginResponse:
+      $ref: ./schemas/auth.yaml#/LoginResponse
+    RefreshRequest:
+      $ref: ./schemas/auth.yaml#/RefreshRequest
+    RevokeRequest:
+      $ref: ./schemas/auth.yaml#/RevokeRequest
+    TopologyResponse:
+      $ref: ./schemas/security.yaml#/TopologyResponse
+    TopologyNodes:
+      $ref: ./schemas/security.yaml#/TopologyNodes
+    TopologyEdges:
+      $ref: ./schemas/security.yaml#/TopologyEdges
+    WorkflowMetrics:
+      $ref: ./schemas/workflow.yaml#/WorkflowMetrics
+    IcvMetrics:
+      $ref: ./schemas/icv.yaml#/IcvMetrics
+    Retention:
+      $ref: ./schemas/security.yaml#/Retention
+    WorkflowMetricsResponse:
+      $ref: ./schemas/workflow.yaml#/WorkflowMetricsResponse
+    ICVMetricsResponse:
+      $ref: ./schemas/icv.yaml#/ICVMetricsResponse
+    SecurityMetricsResponse:
+      $ref: ./schemas/security.yaml#/SecurityMetricsResponse
+    TopologyNode:
+      $ref: ./schemas/security.yaml#/TopologyNode
+    TopologyEdge:
+      $ref: ./schemas/security.yaml#/TopologyEdge
+    PlannedTopologyResponse:
+      $ref: ./schemas/security.yaml#/PlannedTopologyResponse
+    AssignmentHistoryPage:
+      $ref: ./schemas/assignment.yaml#/AssignmentHistoryPage
+    AssignmentResponse:
+      $ref: ./schemas/assignment.yaml#/Assignment
+    ReplaceICVRequest:
+      $ref: ./schemas/icv.yaml#/ReplaceICVRequest
+    PatchICVRequest:
+      $ref: ./schemas/icv.yaml#/PatchICVRequest
+    WorkflowPage:
+      $ref: ./schemas/workflow.yaml#/WorkflowPage
+    ICVPage:
+      $ref: ./schemas/icv.yaml#/IcvPage
+    ReplaceWorkflowRequest:
+      $ref: ./schemas/workflow.yaml#/ReplaceWorkflowRequest
+    PatchWorkflowRequest:
+      $ref: ./schemas/workflow.yaml#/PatchWorkflowRequest
+    AssignAlertRequest:
+      $ref: ./schemas/security.yaml#/AssignAlertRequest
+  examples:
+    WorkflowRequeueExample:
+      value:
+        reason: dependency restored
+    WorkflowRequeueResponse:
+      value:
+        success: true
+        workflowId: wf-55
+        status: queued
+    WorkflowHistoryExample:
+      summary: Illustrative synthetic data; not evidence of live state
+      value:
+        items:
+        - &id001
+          workflowId: wf-101
+          name: Sportsbook Analysis
+          module: max-sport
+          status: running
+          progress: 67
+          assignedIcvs:
+          - research-icv
+          - analysis-icv
+          steps: []
+          createdAt: '2026-12-01T10:00:00Z'
+          correlationId: corr-123
+        page: 1
+        pageSize: 25
+        total: 1
+        totalPages: 1
+        nextCursor: null
+        hasMore: false
+    CreateICVRequestExample:
+      value:
+        name: Sports Analytics ICV
+        role: analysis
+        domain: max-sport
+        description: Sports analytics specialist
+        supervisor: bemax
+        permissions:
+        - read
+        - analyze
+        memoryScopes:
+        - sports
+        - simulation
+        toolAccess:
+        - max-sim
+        - knowledge-layer
+    CreateICVResponseExample:
+      value:
+        id: sports-analytics-icv
+        status: active
+        createdAt: '2026-12-01T10:00:00Z'
+        updatedAt: '2026-12-01T10:00:00Z'
+    AssignmentRequestExample:
+      value:
+        workflowId: wf-123
+        icvId: sports-analytics-icv
+        reason: sportsbook market analysis
+    AssignmentResponseExample:
+      value:
+        assignmentId: asg-123
+        status: assigned
+        assignedAt: '2026-12-01T10:05:00Z'
+        workflowId: wf-123
+        icvId: sports-analytics-icv
+    ForbiddenExample:
+      value:
+        code: AUTHZ_001
+        message: forbidden
+        correlationId: abc123
+    WorkflowExample:
+      summary: Illustrative synthetic data; not evidence of live state
+      value: *id001
+    ICVExample:
+      summary: Illustrative synthetic data; not evidence of live state
+      value:
+        id: sports-analytics-icv
+        name: Sports Analytics ICV
+        role: analysis
+        domain: max-sport
+        status: active
+        supervisor: bemax
+        permissions:
+        - read
+        - analyze
+        memoryScopes:
+        - sports
+        - simulation
+        toolAccess:
+        - max-sim
+        - knowledge-layer
+    SecurityAlertExample:
+      summary: Illustrative synthetic data; not evidence of live state
+      value:
+        id: sec-1
+        category: token_reuse
+        severity: critical
+        status: open
+        count: 2
+        eventCount: 2
+        threshold: 1
+        firstSeen: '2026-12-01T10:00:00Z'
+        lastSeen: '2026-12-01T10:15:00Z'
+    SecurityAuditExample:
+      summary: Illustrative synthetic data; not evidence of live state
+      value:
+        id: audit-1
+        type: permission_denied
+        actor: user-researcher
+        role: researcher
+        resource: workflow.requeue
+        details: insufficient_permissions
+        createdAt: '2026-12-01T10:00:00Z'
+    TopologyResponseExample:
+      summary: Illustrative synthetic data; not evidence of live state
+      value:
+        schemaVersion: 1
+        nodes: []
+        edges: []
+        sampledAt: '2026-12-01T10:00:00Z'
+        counts:
+          nodes: 0
+          edges: 0
+    WorkflowMetricsExample:
+      summary: Illustrative synthetic data; not evidence of live state
+      value:
+        active: 12
+        queued: 4
+        completedToday: 22
+        failedToday: 1
+    ICVMetricsExample:
+      summary: Illustrative synthetic data; not evidence of live state
+      value:
+        active: 12
+        suspended: 1
+        archived: 4
+        assignmentsRunning: 17
+    RetentionExample:
+      summary: Illustrative synthetic data; not evidence of live state
+      value:
+        workflowHistoryDays: 365
+        securityAuditDays: 730
+        nextRunAt: '2027-01-01T03:00:00Z'
+    AssignmentHistoryPageExample:
+      summary: Illustrative synthetic data; not evidence of live state
+      value:
+        items:
+        - assignmentId: asg-123
+          workflowId: wf-55
+          icvId: sports-analytics-icv
+          status: completed
+        nextCursor: null
+        hasMore: false
+  responses:
+    Unauthorized:
+      description: Staff authentication required.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AuthorizationError'
+          example:
+            error: Staff sign-in required
+            code: AUTH_001
+            message: Staff sign-in required
+            correlationId: synthetic-id
+    Forbidden:
+      description: Governor access required.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AuthorizationError'
+          example:
+            error: Governor permission required
+            code: AUTHZ_002
+            message: Governor permission required
+            correlationId: synthetic-id
+    NotFound:
+      description: Proposed standardized response; not generally implemented.
+      x-implementation-status: planned
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: RESOURCE_001
+            message: resource not found
+            correlationId: synthetic-id
+    ValidationError:
+      description: Proposed standardized response; not generally implemented.
+      x-implementation-status: planned
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: VALIDATION_001
+            message: validation failed
+            correlationId: synthetic-id
+    RateLimited:
+      description: Proposed standardized response; not generally implemented.
+      x-implementation-status: planned
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: RATE_001
+            message: rate limit exceeded
+            correlationId: synthetic-id
+    InternalServerError:
+      description: Proposed standardized response; not generally implemented.
+      x-implementation-status: planned
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: SYS_001
+            message: internal server error
+            correlationId: synthetic-id
+    BadRequest:
+      description: Proposed standardized validation error; existing endpoints return
+        ApiError.
+      x-implementation-status: planned
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: VALIDATION_001
+            message: validation failed
+            correlationId: synthetic-id
+x-error-codes:
+  AUTH_001: unauthorized
+  AUTH_002: invalid_token
+  AUTH_003: expired_token
+  AUTH_004: revoked_token
+  AUTH_005: refresh_token_reuse
+  AUTHZ_001: forbidden
+  AUTHZ_002: governor_required
+  AUTHZ_003: insufficient_permissions
+  RATE_001: rate_limit_exceeded
+  RATE_002: too_many_requests
+  SEC_001: alert_not_found
+  SEC_002: alert_already_resolved
+  SEC_003: invalid_cursor
+  WF_001: invalid_transition
+  WF_002: workflow_not_found
+  WF_003: requeue_not_allowed
+  ICV_001: invalid_icv_status
+  ICV_002: icv_not_found
+  ICV_003: icv_archived
+  ICV_004: invalid_transition
+  ICV_005: supervisor_required
+  ASG_001: assignment_not_found
+  ASG_002: assignment_already_complete
+  ASG_003: assignment_not_allowed
+  ASG_004: icv_unavailable
+  ASG_005: workflow_not_running
+x-planned-rbac:
+  Governor:
+  - '*'
+  Architect:
+  - modules.read
+  - modules.write
+  - icv.read
+  - icv.write
+  Executive:
+  - workflow.read
+  - workflow.execute
+  - workflow.history.read
+  Researcher:
+  - knowledge.read
+  - simulation.read
+  Guest:
+  - public.read
+x-current-staff-roles:
+- Governor
+- Admin
+- Operator
+- Read Only

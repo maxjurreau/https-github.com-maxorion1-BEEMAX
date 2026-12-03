@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "nodes": [
+    {
+      "id": "max-compute",
+      "type": "compute",
+      "status": "unknown"
+    },
+    {
+      "id": "max-core",
+      "type": "compute",
+      "status": "unknown"
+    },
+    {
+      "id": "bemax",
+      "type": "intelligence",
+      "status": "unknown"
+    },
+    {
+      "id": "max-sim",
+      "type": "simulation",
+      "status": "unknown"
+    },
+    {
+      "id": "max-sport",
+      "type": "domain",
+      "status": "unknown"
+    }
+  ],
+  "edges": [
+    {
+      "from": "max-compute",
+      "to": "max-core",
+      "type": "depends_on"
+    },
+    {
+      "from": "max-core",
+      "to": "bemax",
+      "type": "feeds"
+    },
+    {
+      "from": "bemax",
+      "to": "max-sim",
+      "type": "executes"
+    },
+    {
+      "from": "max-sim",
+      "to": "max-sport",
+      "type": "simulates"
+    }
+  ]
+}

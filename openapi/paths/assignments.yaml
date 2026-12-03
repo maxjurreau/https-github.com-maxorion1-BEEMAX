@@ -1,0 +1,420 @@
+# coderabbit-ai-generated:v1
+path_assignments:
+  get:
+    summary: List assignments
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/AssignmentPage
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - Assignments
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/CursorParam
+    - $ref: ../openapi.yaml#/components/parameters/LimitParam
+    operationId: getAssignments
+    description: List assignments.
+    x-requires-pagination: true
+    x-required-permissions:
+    - workflow.read
+  post:
+    summary: Create an assignment
+    security:
+    - bearerAuth: []
+    responses:
+      '201':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Assignment
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/AssignmentResponseExample
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/AssignmentRequest
+          example:
+            workflowId: wf-123
+            icvId: sports-analytics-icv
+            reason: sportsbook market analysis
+          examples:
+            synthetic:
+              $ref: ../openapi.yaml#/components/examples/AssignmentRequestExample
+    x-implementation-status: planned
+    tags:
+    - Assignments
+    operationId: postAssignments
+    description: Create an assignment.
+    x-required-permissions:
+    - workflow.execute
+path_assignments_assignmentId:
+  parameters:
+  - name: assignmentId
+    in: path
+    required: true
+    schema:
+      type: string
+  get:
+    summary: Get an assignment
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Assignment
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - Assignments
+    operationId: getAssignmentsAssignmentId
+    description: Get an assignment.
+    x-required-permissions:
+    - workflow.read
+path_assignments_assignmentId_accept:
+  parameters:
+  - name: assignmentId
+    in: path
+    required: true
+    schema:
+      type: string
+  post:
+    summary: Accept an assignment
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Assignment
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - Assignments
+    operationId: postAssignmentsAssignmentIdAccept
+    description: Accept an assignment.
+    x-required-permissions:
+    - workflow.execute
+path_assignments_assignmentId_start:
+  parameters:
+  - name: assignmentId
+    in: path
+    required: true
+    schema:
+      type: string
+  post:
+    summary: Start an assignment
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Assignment
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - Assignments
+    operationId: postAssignmentsAssignmentIdStart
+    description: Start an assignment.
+    x-required-permissions:
+    - workflow.execute
+path_assignments_assignmentId_complete:
+  parameters:
+  - name: assignmentId
+    in: path
+    required: true
+    schema:
+      type: string
+  post:
+    summary: Complete an assignment
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Assignment
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - Assignments
+    operationId: postAssignmentsAssignmentIdComplete
+    description: Complete an assignment.
+    x-required-permissions:
+    - workflow.execute
+path_assignments_assignmentId_fail:
+  parameters:
+  - name: assignmentId
+    in: path
+    required: true
+    schema:
+      type: string
+  post:
+    summary: Fail an assignment
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Assignment
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - Assignments
+    operationId: postAssignmentsAssignmentIdFail
+    description: Fail an assignment.
+    x-required-permissions:
+    - workflow.execute
+path_assignments_history:
+  get:
+    tags:
+    - Assignments
+    summary: Assignment history
+    description: Proposed contract. This route is not implemented.
+    x-implementation-status: planned
+    x-required-role: Governor
+    responses:
+      '200':
+        description: Proposed success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/AssignmentHistoryPage
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/AssignmentHistoryPageExample
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/CursorParam
+    - $ref: ../openapi.yaml#/components/parameters/LimitParam
+    operationId: getAssignmentsHistory
+    x-requires-pagination: true
+    security:
+    - bearerAuth: []
+    x-required-permissions:
+    - workflow.read

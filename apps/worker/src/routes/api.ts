@@ -1,6 +1,9 @@
 import { substrateApi } from "../substrate-api";
 import { universeApi } from "../universe-api";
 import { staffIdentity } from "../access";
+import { declaredRegistries, routeEcosystemRequest } from "./ecosystem-routing.js";
+import { workflowsApi } from "./workflows.js";
+import { securityApi } from "./security.js";
 import type { Env } from "../types";
 
 import {
@@ -14,6 +17,23 @@ const json = (value: unknown, status = 200) => Response.json(value, { status });
 
 export async function routeApi(request: Request, env: Env): Promise<Response> {
   const path = new URL(request.url).pathname;
+  const security = await securityApi(request, env);
+  if (security) return security;
+  const workflows = await workflowsApi(request, env);
+  if (workflows) return workflows;
+  if (path === "/api/registries") {
+    if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
+    const identity = await staffIdentity(request, env);
+    if (!identity) return json({ error: "Staff sign-in required" }, 401);
+    if (identity.role !== "Governor") return json({ error: "Governor permission required" }, 403);
+    return json(declaredRegistries());
+  }
+  if (path === "/api/router") {
+    if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+    const identity = await staffIdentity(request, env);
+    if (!identity) return json({ error: "Staff sign-in required" }, 401);
+    return routeEcosystemRequest(request, identity);
+  }
   const substrate = await substrateApi(request, env);
   if (substrate) return substrate;
   const universe = await universeApi(request, env);

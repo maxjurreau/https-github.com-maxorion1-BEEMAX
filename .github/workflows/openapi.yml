@@ -1,0 +1,27 @@
+# coderabbit-ai-generated:v1
+name: OpenAPI checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run openapi:lint
+      - run: npm run openapi:test-rules
+      - run: npx vitest run tests/rbac/openapi-contract.spec.ts tests/rbac/permissions.spec.ts tests/e2e/pagination.spec.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portal-os-openapi
+          path: dist/openapi/portal-os.yaml
