@@ -3,8 +3,11 @@ import { reconcileCompensation } from "./execution.js";
 import { protectPortal, auditAccess } from "./access.js";
 import kernel from "./kernel.js";
 import { routeApi } from "./routes/api.js";
+import { isGatewayPath } from "../../../services/api-gateway/src/index.js";
+import { gatewayApi } from "./gateway.js";
 import { telemetryStatsApi } from "./routes/telemetry.js";
 import { bemaxApi, compatibilityApi } from "./bemax.js";
+import { bemaxConsoleApi } from "./routes/bemax-console.js";
 import { createEdgeRuntime } from "./runtime.js";
 import { streamTokenApi } from "./stream.js";
 import type { Env } from "./types.js";
@@ -74,6 +77,13 @@ export default {
         return access;
       }
 
+      if (isGatewayPath(path)) {
+        const response = await gatewayApi(request, env);
+        headers.forEach((value, key) => response.headers.set(key, value));
+        if (request.method !== "GET") ctx.waitUntil(auditAccess(env, request, access, response.status));
+        return response;
+      }
+
       const telemetry = await telemetryStatsApi(request, env);
       if (telemetry) {
         ctx.waitUntil(auditAccess(env, request, access, telemetry.status));
@@ -112,8 +122,9 @@ export default {
         return Response.json({ provenance: createEdgeRuntime(env).simulation.getReplayProvenance() }, { headers });
       }
 
-      const compat = path.startsWith("/api/bemax") || path.startsWith("/api/providers") || path.startsWith("/api/governor") || path.startsWith("/api/uss")
-        ? await compatibilityApi(request, env) : null;
+      const bemaxConsole = path.startsWith("/api/bemax") ? await bemaxConsoleApi(request, env) : null;
+      const compat = bemaxConsole ?? (path.startsWith("/api/bemax") || path.startsWith("/api/providers") || path.startsWith("/api/governor") || path.startsWith("/api/uss")
+        ? await compatibilityApi(request, env) : null);
       const upstream = path === "/api/session" ? Response.json(access)
         : compat ?? (path.startsWith("/api/bemax")
           ? (await bemaxApi(request, env)) ?? (await routeApi(request, env))

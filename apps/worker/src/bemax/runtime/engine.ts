@@ -3,6 +3,7 @@ import type { MemoryNode } from "../memory-graph/types.js";
 import type { ContextReasoner } from "../reasoning/context-reasoner.js";
 import type { MemoryConsolidator } from "../memory-consolidation/consolidator.js";
 import type { BemaxResponse, UserRequest } from "./runtime.js";
+import type { WebSource } from "../web/search.js";
 
 /** Request-scoped prototype flow: reason over supplied memory, then extract candidates from this exchange. */
 export class BemaxRuntime {
@@ -11,13 +12,13 @@ export class BemaxRuntime {
     private readonly consolidator: MemoryConsolidator,
   ) {}
 
-  async process(request: UserRequest, memories: MemoryNode[]): Promise<BemaxResponse> {
+  async process(request: UserRequest, memories: MemoryNode[], webSources: WebSource[] = []): Promise<BemaxResponse> {
     const conversationId = request.conversationId.trim();
     const message = request.message.trim();
     if (!conversationId || conversationId.length > 200) throw new Error("A valid conversationId is required");
     if (!message || message.length > 20_000) throw new Error("Message must be between 1 and 20000 characters");
 
-    const result = await this.reasoner.reason(message, memories);
+    const result = await this.reasoner.reason(message, memories, webSources);
     const now = new Date().toISOString();
     const exchange: Message[] = [
       { id: crypto.randomUUID(), conversationId, role: "user", content: message, timestamp: now },
@@ -33,6 +34,7 @@ export class BemaxRuntime {
       memoriesUsed: result.evidence.map((item) => item.id),
       confidence: Number(confidence.toFixed(2)),
       memoriesCreated: consolidation.memories.map((memory) => memory.id),
+      ...(webSources.length ? { webSources } : {}),
     };
   }
 }

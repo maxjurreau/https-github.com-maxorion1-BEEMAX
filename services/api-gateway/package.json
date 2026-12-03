@@ -1,0 +1,12 @@
+{
+  "name": "@beemax/api-gateway",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "dependencies": {
+    "hono": "^4.10.7"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

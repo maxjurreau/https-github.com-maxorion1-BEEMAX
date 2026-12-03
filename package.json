@@ -6,7 +6,8 @@
     "apps/pages",
     "apps/worker",
     "max-core",
-    "apps/marketplace"
+    "apps/marketplace",
+    "services/api-gateway"
   ],
   "engines": {
     "node": ">=22.12.0"
@@ -21,6 +22,7 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:seed:local": "wrangler d1 execute DB --local --file apps/worker/d1/seed.sql",
     "deploy:worker": "wrangler deploy",
+    "deploy:worker:with-migrations": "wrangler d1 migrations apply DB --remote && wrangler deploy",
     "deploy:pages": "npm run build && wrangler pages deploy apps/pages/dist --project-name portal-os1",
     "dev:marketplace": "npm run dev -w @max/marketplace",
     "dev:marketplace-api": "wrangler dev --config wrangler.marketplace.toml --port 8788 --var MARKETPLACE_ORIGIN:http://localhost:5174 --inspector-port 9231",
@@ -39,6 +41,9 @@
   "type": "module",
   "overrides": {
     "undici": "^7.30.1",
+    "miniflare": {
+      "ws": "^8.23.0"
+    },
     "zod": "^4.6.7"
   }
 }

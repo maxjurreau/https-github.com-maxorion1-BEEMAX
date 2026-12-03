@@ -2,6 +2,7 @@ import { useGovernor } from "../layouts/GovernorLayout";
 import { NavLink, Link } from "react-router-dom";
 import { Icon } from "./Icon";
 const links = [
+  ["/beemax", "spark", "BEEMAX"],
   ["/portal/governor", "governance", "Governor console"],
   ["/portal/ecosystem", "globe", "MAX Universe"],
   ["/portal/institute", "governance", "Institute & USS"],

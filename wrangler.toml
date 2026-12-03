@@ -3,6 +3,9 @@ main = "apps/worker/src/index.ts"
 compatibility_date = "2026-10-26"
 account_id = "99960cd7f2ea8da54f2a37fa3d8beda3"
 
+[ai]
+binding = "AI"
+
 [assets]
 directory = "./apps/pages/dist"
 binding = "ASSETS"
@@ -12,7 +15,12 @@ run_worker_first = ["/api/*", "/health", "/healthz", "/sim/*"]
 [vars]
 ENV = "production"
 ENVIRONMENT = "production"
-ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,https://portal-os1.pages.dev,https://portal-os1-969.pages.dev,https://max-games.pages.dev"
+BEEMAX_REASONING_PROVIDER = "workers-ai"
+BEEMAX_REASONING_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
+BEEMAX_DAILY_FREE_NEURON_LIMIT = "9000"
+BEEMAX_MAX_BILLED_USD = "0.00"
+BEEMAX_HIDE_COST_ESTIMATES_IN_UI = "true"
+ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,https://portal-os1.pages.dev,https://portal-os1-969.pages.dev,https://max-games.pages.dev,https://https-github-com-maxorion1-beemax.maxjurrreau1350.workers.dev"
 ICVS_ENABLED = "true"
 MAX_PROCESS_HEAP_BYTES = 2097152 # 2MB Hard Cap
 
@@ -43,3 +51,7 @@ storage = "sqlite"
 
 [triggers]
 crons = ["* * * * *"]
+
+[[services]]
+binding = "BEEMAX_WEB_SEARCH"
+service = "beemax-web-search"

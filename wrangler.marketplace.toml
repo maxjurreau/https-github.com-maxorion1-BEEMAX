@@ -1,4 +1,4 @@
-name = "marketplace"
+name = "market-place"
 main = "apps/worker/src/marketplace-worker.ts"
 compatibility_date = "2026-04-01"
 account_id = "99960cd7f2ea8da54f2a37fa3d8beda3"
@@ -10,7 +10,7 @@ not_found_handling = "single-page-application"
 run_worker_first = ["/api/*"]
 
 [vars]
-MARKETPLACE_ORIGIN = "https://marketplace.maxjurrreau1350.workers.dev"
+MARKETPLACE_ORIGIN = "https://market-place.maxjurrreau1350.workers.dev"
 
 [[d1_databases]]
 binding = "DB"
