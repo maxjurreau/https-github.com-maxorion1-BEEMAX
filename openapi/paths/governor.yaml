@@ -1,0 +1,104 @@
+# coderabbit-ai-generated:v1
+path_governor_dashboard:
+  get:
+    tags:
+    - Governor
+    summary: Governor dashboard
+    x-implementation-status: planned
+    responses:
+      '501':
+        description: Planned
+    operationId: getGovernorDashboard
+    description: Governor dashboard.
+    x-required-role: Governor
+    security:
+    - bearerAuth: []
+path_governor_security:
+  get:
+    tags:
+    - Governor
+    summary: Governor security
+    x-implementation-status: planned
+    responses:
+      '501':
+        description: Planned
+    description: The current /governor/security is a frontend route; /api/governor/security
+      is not the security data API.
+    operationId: getGovernorSecurity
+    x-required-role: Governor
+    security:
+    - bearerAuth: []
+path_governor_topology:
+  get:
+    tags:
+    - Governor
+    summary: Governor topology
+    x-implementation-status: planned
+    responses:
+      '501':
+        description: Planned
+    operationId: getGovernorTopology
+    description: Governor topology.
+    x-required-role: Governor
+    security:
+    - bearerAuth: []
+path_topology_nodes:
+  get:
+    tags:
+    - Governor
+    summary: List topology nodes
+    description: Proposed contract. This route is not implemented.
+    x-implementation-status: planned
+    x-required-role: Governor
+    responses:
+      '200':
+        description: Proposed success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/TopologyNodes
+    operationId: getTopologyNodes
+    security:
+    - bearerAuth: []
+path_topology_edges:
+  get:
+    tags:
+    - Governor
+    summary: List topology edges
+    description: Proposed contract. This route is not implemented.
+    x-implementation-status: planned
+    x-required-role: Governor
+    responses:
+      '200':
+        description: Proposed success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/TopologyEdges
+    operationId: getTopologyEdges
+    security:
+    - bearerAuth: []
+path_topology:
+  get:
+    tags:
+    - Governor
+    summary: Get recorded ecosystem topology
+    description: Existing staff-readable graph projection; health is shown only when
+      observed.
+    x-implementation-status: implemented
+    x-required-role: staff
+    responses:
+      '200':
+        description: Recorded topology
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/TopologyResponse
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/TopologyResponseExample
+      '401':
+        description: Staff sign-in required
+      '503':
+        description: Topology unavailable
+    operationId: getTopology

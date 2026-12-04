@@ -1,0 +1,489 @@
+# coderabbit-ai-generated:v1
+path_registry_icvs:
+  get:
+    operationId: listAdministrativeIcvs
+    summary: List administrative ICV registrations
+    tags:
+    - ICVs
+    description: Registered administrative ICVs ordered by creation time and ID. Active status is not
+      execution health.
+    security: &id001
+    - bearerAuth: []
+    x-implementation-status: implemented
+    x-required-permissions:
+    - icv.read
+    responses:
+      '200':
+        description: ICV page
+        content:
+          application/json:
+            schema:
+              allOf:
+              - $ref: ../openapi.yaml#/components/schemas/CursorPage
+              - type: object
+                properties:
+                  items:
+                    type: array
+                    items: &id008
+                      allOf:
+                      - $ref: ../openapi.yaml#/components/schemas/ICV
+                      - type: object
+                        required:
+                        - id
+                        - name
+                        - role
+                        - domain
+                        - status
+                        - supervisor
+                        - description
+                        - permissions
+                        - memoryScopes
+                        - toolAccess
+                        - capabilities
+                        - createdAt
+                        - updatedAt
+      '400': &id002
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401': &id003
+        description: Authentication required
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403': &id004
+        description: Permission denied
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404': &id005
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409': &id006
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '503': &id007
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/CursorParam
+    - $ref: ../openapi.yaml#/components/parameters/LimitParam
+    x-requires-pagination: true
+  post:
+    operationId: registerResearchIcv
+    summary: Register the research ICV
+    tags:
+    - ICVs
+    description: Governor or Architect can register research-icv initially inactive.
+    security: *id001
+    x-implementation-status: implemented
+    x-required-permissions:
+    - icv.write
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - name
+            - role
+            - domain
+            properties:
+              id:
+                const: research-icv
+              name:
+                type: string
+                maxLength: 160
+              role:
+                const: research
+              domain:
+                enum:
+                - max-sport
+                - global
+          example:
+            name: Research ICV
+            role: research
+            domain: max-sport
+    responses:
+      '201':
+        description: Registration created inactive
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - id
+              - status
+              - createdAt
+              - updatedAt
+              properties:
+                id:
+                  type: string
+                status:
+                  const: inactive
+                createdAt:
+                  type: string
+                  format: date-time
+                updatedAt:
+                  type: string
+                  format: date-time
+      '400': *id002
+      '401': *id003
+      '403': *id004
+      '404': *id005
+      '409': *id006
+      '503': *id007
+path_registry_icvs_id:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  get:
+    operationId: getAdministrativeIcv
+    summary: Get an administrative ICV
+    tags:
+    - ICVs
+    description: Get an administrative ICV.
+    security: *id001
+    x-implementation-status: implemented
+    x-required-permissions:
+    - icv.read
+    responses:
+      '200':
+        description: Registration
+        content:
+          application/json:
+            schema: *id008
+      '400': *id002
+      '401': *id003
+      '403': *id004
+      '404': *id005
+      '409': *id006
+      '503': *id007
+path_registry_icvs_activate:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    operationId: activateAdministrativeIcv
+    summary: Activate administrative ICV
+    tags:
+    - ICVs
+    description: Governor or Architect may request an allowed administrative lifecycle transition.
+    security: *id001
+    x-implementation-status: implemented
+    x-required-permissions:
+    - icv.write
+    responses:
+      '200':
+        description: Updated registration
+        content:
+          application/json:
+            schema: &id009
+              type: object
+      '400': *id002
+      '401': *id003
+      '403': *id004
+      '404': *id005
+      '409': *id006
+      '503': *id007
+path_registry_icvs_suspend:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    operationId: suspendAdministrativeIcv
+    summary: Suspend administrative ICV
+    tags:
+    - ICVs
+    description: Governor or Architect may request an allowed administrative lifecycle transition.
+    security: *id001
+    x-implementation-status: implemented
+    x-required-permissions:
+    - icv.write
+    responses:
+      '200':
+        description: Updated registration
+        content:
+          application/json:
+            schema: *id009
+      '400': *id002
+      '401': *id003
+      '403': *id004
+      '404': *id005
+      '409': *id006
+      '503': *id007
+path_registry_icvs_archive:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    operationId: archiveAdministrativeIcv
+    summary: Archive administrative ICV
+    tags:
+    - ICVs
+    description: Governor or Architect may request an allowed administrative lifecycle transition.
+    security: *id001
+    x-implementation-status: implemented
+    x-required-permissions:
+    - icv.write
+    responses:
+      '200':
+        description: Updated registration
+        content:
+          application/json:
+            schema: *id009
+      '400': *id002
+      '401': *id003
+      '403': *id004
+      '404': *id005
+      '409': *id006
+      '503': *id007
+path_supervised_resolve:
+  parameters:
+  - name: workflowId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    operationId: resolveSupervisedWorkflow
+    summary: Resolve supervised research workflow
+    tags:
+    - Workflows
+    description: Select an active registered research ICV for a queued supervised workflow.
+    security: *id001
+    x-implementation-status: implemented
+    x-required-permissions:
+    - workflow.manage
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/missing/resolve
+      status: 404
+    responses:
+      '200':
+        description: Operation accepted
+        content:
+          application/json:
+            schema: *id009
+      '400': *id002
+      '401': *id003
+      '403': *id004
+      '404': *id005
+      '409': *id006
+      '503': *id007
+path_supervised_complete:
+  parameters:
+  - name: workflowId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    operationId: completeSupervisedWorkflow
+    summary: Complete supervised research workflow
+    tags:
+    - Workflows
+    description: Complete a running workflow after its generated result is accepted; records review before
+      completion.
+    security: *id001
+    x-implementation-status: implemented
+    x-required-permissions:
+    - workflow.manage
+    x-required-role: Governor
+    x-contract-test:
+      path: /workflows/missing/complete
+      status: 404
+    responses:
+      '200':
+        description: Operation accepted
+        content:
+          application/json:
+            schema: *id009
+      '400': *id002
+      '401': *id003
+      '403': *id004
+      '404': *id005
+      '409': *id006
+      '503': *id007
+path_assignment_execute:
+  parameters:
+  - name: assignmentId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    operationId: executeSupervisedAssignment
+    summary: Execute supervised assignment
+    tags:
+    - Assignments
+    description: Calls Workers AI to summarize supplied source text, records its result, and returns after
+      inference; state remains running until review.
+    security: *id001
+    x-implementation-status: implemented
+    x-required-permissions:
+    - workflow.execute
+    x-required-role: Governor
+    x-contract-test:
+      path: /assignments/missing/execute
+      status: 404
+      body:
+        sourceText: synthetic
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - sourceText
+            properties:
+              sourceText:
+                type: string
+                minLength: 1
+                maxLength: 6000
+          example:
+            sourceText: Synthetic research source text.
+    responses:
+      '200':
+        description: Operation accepted
+        content:
+          application/json:
+            schema: *id009
+      '400': *id002
+      '401': *id003
+      '403': *id004
+      '404': *id005
+      '409': *id006
+      '503': *id007
+path_assignment_result:
+  parameters:
+  - name: assignmentId
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    operationId: resultSupervisedAssignment
+    summary: Result supervised assignment
+    tags:
+    - Assignments
+    description: Governor accepts a generated result with a reviewed summary.
+    security: *id001
+    x-implementation-status: implemented
+    x-required-permissions:
+    - workflow.execute
+    x-required-role: Governor
+    x-contract-test:
+      path: /assignments/missing/result
+      status: 409
+      body:
+        summary: reviewed
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - summary
+            properties:
+              summary:
+                type: string
+                minLength: 1
+                maxLength: 5000
+              artifacts:
+                type: array
+                items:
+                  type: string
+              metadata:
+                type: object
+          example:
+            summary: Reviewed synthetic summary
+            artifacts: []
+            metadata: {}
+    responses:
+      '200':
+        description: Operation accepted
+        content:
+          application/json:
+            schema: *id009
+      '400': *id002
+      '401': *id003
+      '403': *id004
+      '404': *id005
+      '409': *id006
+      '503': *id007
+path_registries:
+  get:
+    operationId: getDeclaredRegistries
+    summary: Read declared ecosystem registries
+    tags:
+    - ICVs
+    description: Returns declarations to Governor or Architect; declarations are not live health.
+    security:
+    - bearerAuth: []
+    x-implementation-status: implemented
+    x-required-permissions:
+    - modules.read
+    responses:
+      '200':
+        description: Declared registries
+        content:
+          application/json:
+            schema:
+              type: object
+      '401':
+        description: Authentication required
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '403':
+        description: Permission denied
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError

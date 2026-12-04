@@ -1,0 +1,12 @@
+{
+  "icvs": [
+    "executive-icv",
+    "research-icv",
+    "planning-icv",
+    "analysis-icv",
+    "writer-icv",
+    "review-icv",
+    "simulation-icv",
+    "governance-icv"
+  ]
+}

@@ -1,0 +1,10 @@
+# Verify and stage this exact checkpoint separately. Training loads local files only.
+upstream: Qwen/Qwen2.5-7B-Instruct
+license: Apache-2.0
+context_tokens: 8192
+attn_implementation: sdpa  # Use flash_attention_2 when installed on a compatible GPU.
+special_tokens:
+  - "<|icv_attest|>"
+  - "<|sim_trace|>"
+  - "<|lineage_ref|>"
+  - "<|max_core_event|>"

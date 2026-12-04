@@ -1,0 +1,11 @@
+mode: full  # Set to qlora for one CUDA device and local bitsandbytes.
+learning_rate: 0.00001
+num_train_epochs: 3
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+bf16: true
+gradient_checkpointing: true
+logging_steps: 10
+save_strategy: steps
+save_steps: 200
+eval_strategy: epoch

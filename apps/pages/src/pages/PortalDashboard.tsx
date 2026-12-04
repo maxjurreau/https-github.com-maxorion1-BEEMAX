@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { useGovernor } from "../layouts/GovernorLayout";
 import { BemaxLogoCanvas } from "../components/BemaxLogoCanvas";
 import { TelemetryStatsPanel } from "../components/TelemetryStatsPanel";
 import Dashboard from "./Dashboard";
@@ -10,6 +12,7 @@ const sampleTelemetry = [
 
 /** Keeps the existing dashboard and separates illustrative values from live evidence. */
 export default function PortalDashboard() {
+  const { role } = useGovernor();
   return (
     <>
       <section className="panel telemetry-panel" aria-labelledby="telemetry-title">
@@ -41,6 +44,7 @@ export default function PortalDashboard() {
         </div>
         <TelemetryStatsPanel />
       </section>
+      {role === "Governor" && <p><Link to="/portal/mission-control">Open Mission Control</Link></p>}
       <Dashboard />
     </>
   );

@@ -1,0 +1,32 @@
+{
+  "status": "proposed",
+  "note": "Existing endpoints do not yet return these standardized codes; do not rely on this catalogue until API integration is implemented.",
+  "codes": {
+    "AUTH_001": "unauthorized",
+    "AUTH_002": "invalid_token",
+    "AUTH_003": "expired_token",
+    "AUTH_004": "revoked_token",
+    "AUTH_005": "refresh_token_reuse",
+    "AUTHZ_001": "forbidden",
+    "AUTHZ_002": "governor_required",
+    "AUTHZ_003": "insufficient_permissions",
+    "RATE_001": "rate_limit_exceeded",
+    "RATE_002": "too_many_requests",
+    "SEC_001": "alert_not_found",
+    "SEC_002": "alert_already_resolved",
+    "SEC_003": "invalid_cursor",
+    "WF_001": "invalid_transition",
+    "WF_002": "workflow_not_found",
+    "WF_003": "requeue_not_allowed",
+    "ICV_001": "invalid_icv_status",
+    "ICV_002": "icv_not_found",
+    "ICV_003": "icv_archived",
+    "ICV_004": "invalid_transition",
+    "ICV_005": "supervisor_required",
+    "ASG_001": "assignment_not_found",
+    "ASG_002": "assignment_already_complete",
+    "ASG_003": "assignment_not_allowed",
+    "ASG_004": "icv_unavailable",
+    "ASG_005": "workflow_not_running"
+  }
+}

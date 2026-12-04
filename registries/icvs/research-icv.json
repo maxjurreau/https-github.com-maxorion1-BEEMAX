@@ -1,0 +1,25 @@
+{
+  "id": "research-icv",
+  "name": "Research ICV",
+  "status": "planned",
+  "supervisor": "bemax",
+  "role": "research",
+  "domain": "global",
+  "capabilities": [
+    "research",
+    "discovery",
+    "analysis"
+  ],
+  "tool_access": [
+    "knowledge-layer",
+    "memory-layer"
+  ],
+  "memory_scope": [
+    "research",
+    "documents"
+  ],
+  "permissions": [
+    "read",
+    "analyze"
+  ]
+}

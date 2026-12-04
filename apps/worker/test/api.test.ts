@@ -1,8 +1,30 @@
 // Public/customer flows use a separate entry point; fixtures stay in isolated test D1.
+import { SELF, env, applyD1Migrations, createExecutionContext } from "cloudflare:test";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import type { D1Migration } from "@cloudflare/vitest-plugin";
+import type { Env } from "../src/types";
+import worker from "../src/index";
 import marketplaceWorker from "../src/marketplace-worker";
 import { sha256 } from "../src/access";
 import { randomToken } from "../src/customer-auth";
 import { validatePackage, validatePublication } from "../../../icvs/releases";
+const bindings = env as unknown as Env & { TEST_MIGRATIONS: D1Migration[] };
+beforeAll(async () => {
+  await applyD1Migrations(bindings.DB, bindings.TEST_MIGRATIONS);
+  await bindings.DB.batch([
+    bindings.DB.prepare("INSERT INTO products (id,name,stage) VALUES ('one','One','Published'),('max-runner','MAX Runner','Ready')"),
+    bindings.DB.prepare("INSERT INTO approvals (id,product_id,action,priority,risk) VALUES ('001','max-runner','Publish','High','Low')"),
+  ]);
+});
+beforeEach(async () => {
+  for (const table of ["marketplace_downloads", "marketplace_reviews", "customer_library", "marketplace_orders",
+    "customer_sessions", "login_challenges", "marketplace_releases", "marketplace_creators", "customer_accounts"]) {
+    await bindings.DB.prepare(`DELETE FROM ${table}`).run();
+  }
+});
+const get = (path: string) => SELF.fetch(`https://portal.test${path}`, {
+  headers: { Authorization: "Bearer synthetic-test-token" },
+});
 const marketOrigin = "https://max.test";
 async function market(
   path: string,
@@ -37,8 +59,8 @@ async function releaseFixture(price = 0) {
       "INSERT INTO marketplace_creators(id,slug,name,bio) VALUES ('creator','creator','Test Creator','Public biography')",
     ),
     bindings.DB.prepare(
-      "INSERT INTO marketplace_releases(id,product_id,slug,title,summary,type,creator_id,price_minor,currency,artifact,digest,download_ref) VALUES ('release','one','public-game','Public game','A public game description','app','creator',?, 'USD', 'https://test.invalid/artifact', 'a'.repeat(64), 'private-download-reference')",
-    ).bind(price),
+      "INSERT INTO marketplace_releases(id,product_id,slug,title,summary,type,creator_id,price_minor,currency,artifact,digest,download_ref) VALUES ('release','one','public-game','Public game','A public game description','game','creator',?, 'USD', 'https://test.invalid/artifact', ?, 'private-download-reference')",
+    ).bind(price, "a".repeat(64)),
   ]);
 }
 

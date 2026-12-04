@@ -6,7 +6,8 @@
     "apps/pages",
     "apps/worker",
     "max-core",
-    "apps/marketplace"
+    "apps/marketplace",
+    "services/api-gateway"
   ],
   "engines": {
     "node": ">=22.12.0"
@@ -21,15 +22,22 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:seed:local": "wrangler d1 execute DB --local --file apps/worker/d1/seed.sql",
     "deploy:worker": "wrangler deploy",
+    "deploy:worker:with-migrations": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "deploy:worker:with-web": "node scripts/deploy-worker-with-web.mjs",
     "deploy:pages": "npm run build && wrangler pages deploy apps/pages/dist --project-name portal-os1",
     "dev:marketplace": "npm run dev -w @max/marketplace",
     "dev:marketplace-api": "wrangler dev --config wrangler.marketplace.toml --port 8788 --var MARKETPLACE_ORIGIN:http://localhost:5174 --inspector-port 9231",
     "deploy:marketplace:worker": "npm run build:marketplace && wrangler deploy --config wrangler.marketplace.toml",
-    "deploy:marketplace:pages": "npm run build:marketplace && wrangler pages deploy apps/marketplace/dist --project-name max-games"
+    "deploy:marketplace:pages": "npm run build:marketplace && wrangler pages deploy apps/marketplace/dist --project-name max-games",
+    "openapi:bundle": "redocly bundle openapi/openapi.yaml --output dist/openapi/portal-os.yaml",
+    "openapi:lint": "redocly lint openapi/openapi.yaml --extends=minimal --skip-rule=operation-2xx-response --skip-rule=no-unused-components && npm run openapi:bundle && spectral lint dist/openapi/portal-os.yaml && node scripts/validate-openapi-contract.mjs",
+    "openapi:test-rules": "node scripts/test-openapi-rbac.mjs"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.4.7",
     "@cloudflare/workers-types": "^5.20261024.1",
+    "@redocly/cli": "^2.87.0",
+    "@stoplight/spectral-cli": "^6.17.1",
     "prettier": "^3.9.10",
     "typescript": "^5.9.3",
     "vite": "^8.3.5",
@@ -39,6 +47,9 @@
   "type": "module",
   "overrides": {
     "undici": "^7.30.1",
+    "miniflare": {
+      "ws": "^8.23.0"
+    },
     "zod": "^4.6.7"
   }
 }

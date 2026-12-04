@@ -1,0 +1,10 @@
+{
+  "types": [
+    "depends_on",
+    "feeds",
+    "governs",
+    "executes",
+    "simulates",
+    "routes"
+  ]
+}

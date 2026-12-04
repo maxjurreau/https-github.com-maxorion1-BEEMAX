@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "status": "implemented-in-working-tree",
+  "authentication": "Configured staff bearer credential. Staff may read workflow metadata; Governor and Executive may create workflows and read history. Governor supervises execution.",
+  "endpoints": {
+    "create": "POST /api/workflows/create",
+    "list": "GET /api/workflows?limit=25&cursor=...",
+    "history": "GET /api/workflows/history?page=1&pageSize=25 or ?limit=25&cursor=...",
+    "detail": "GET /api/workflows/history/:workflowId",
+    "queue": "POST /api/workflows/queue/:workflowId",
+    "cancel": "POST /api/workflows/cancel/:workflowId",
+    "archive": "POST /api/workflows/archive/:workflowId",
+    "requeue": "POST /api/workflows/requeue/:workflowId (JSON body: reason, 1\u2013500 characters)",
+    "securitySummary": "GET /api/workflows/security",
+    "workflowDetail": "GET /api/workflows/:workflowId",
+    "resolve": "POST /api/workflows/:workflowId/resolve (Governor)",
+    "assignment": "GET or POST /api/assignments (POST Governor)",
+    "execute": "POST /api/assignments/:assignmentId/execute (Governor; sourceText required)",
+    "result": "POST /api/assignments/:assignmentId/result (Governor; reviewed summary required)",
+    "complete": "POST /api/workflows/:workflowId/complete (Governor; accepted result required)"
+  },
+  "pagination": {
+    "defaultSize": 25,
+    "maximumSize": 100,
+    "oversizedLimitBehavior": "cap effective limit at 100",
+    "cursorSigningSecret": "WORKFLOW_CURSOR_SIGNING_KEY",
+    "cursorSigningSecretMinimumBytes": 32,
+    "cursorFilters": [
+      "status",
+      "module"
+    ],
+    "ordering": [
+      "created_at DESC",
+      "workflow_id DESC"
+    ],
+    "scope": "workflow list and history (separate signed cursors)"
+  },
+  "notes": [
+    "State changes and audit events are written atomically to D1; requeue preserves failed attempts.",
+    "Page-based history works without a signing key; cursor-based pagination fails closed when a cursor is required and the key is missing.",
+    "Authentication, session revocation and role migration require further work before production use.",
+    "The workflow list returns {items, nextCursor, hasMore}; clients expecting an array must update.",
+    "Legacy scouting creation still starts as a draft; research creation records draft then queued.",
+    "Supervised research uses one active, explicitly registered research ICV and summarizes supplied text through Workers AI. It does not perform web search.",
+    "Research source and generated text are stored in D1 and are visible to Governor and Executive; staff can read assignment metadata.",
+    "Execution requires an explicit Governor request and a separately reviewed result. Interrupted upstream calls may leave execution in an uncertain running state."
+  ]
+}

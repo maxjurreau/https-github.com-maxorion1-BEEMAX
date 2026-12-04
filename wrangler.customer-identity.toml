@@ -5,7 +5,7 @@ account_id = "99960cd7f2ea8da54f2a37fa3d8beda3"
 workers_dev = false
 
 [vars]
-MARKETPLACE_ORIGIN = "https://marketplace.maxjurrreau1350.workers.dev"
+MARKETPLACE_ORIGIN = "https://market-place.maxjurrreau1350.workers.dev"
 # Set these to the exact values registered with your OpenID Connect provider.
 OIDC_ISSUER = "https://REPLACE-WITH-YOUR-OIDC-ISSUER"
 OIDC_CLIENT_ID = "REPLACE-WITH-YOUR-OIDC-CLIENT-ID"

@@ -27,7 +27,7 @@ export class ContextAssembler {
     memories?: MemoryNode[],
   ): ContextWindow | Promise<AssembledContext> {
     if (memories) {
-      const selected = this.itemBudget.trim(this.ranker.rank(memories, request.query), request.maxItems);
+      const selected = this.itemBudget.trim(this.ranker.rank(memories, request.query), (request as ContextRequest).maxItems);
       return { memories: selected, evidence: selected.filter((memory) => memory.type === "evidence"), totalItems: selected.length };
     }
     if (!this.retriever) throw new Error("A MemoryRetriever is required for database-backed context assembly");

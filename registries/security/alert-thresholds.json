@@ -1,0 +1,6 @@
+{
+  "authorization_failures": { "warning": 10, "critical": 50, "window_minutes": 60 },
+  "refresh_token_reuse": { "warning": 1, "critical": 3, "window_minutes": 60 },
+  "rate_limit_violations": { "warning": 25, "critical": 100, "window_minutes": 60 },
+  "failed_logins": { "warning": 20, "critical": 75, "window_minutes": 60 }
+}

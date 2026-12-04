@@ -1,0 +1,248 @@
+# coderabbit-ai-generated:v1
+WorkflowStatus:
+  type: string
+  enum:
+  - draft
+  - queued
+  - running
+  - review
+  - completed
+  - failed
+  - cancelled
+  - archived
+Workflow:
+  type: object
+  required:
+  - workflowId
+  - name
+  - module
+  - status
+  - progress
+  - assignedIcvs
+  - steps
+  - createdAt
+  - correlationId
+  properties:
+    workflowId:
+      type: string
+    name:
+      type: string
+    module:
+      type: string
+    status:
+      $ref: ../openapi.yaml#/components/schemas/WorkflowStatus
+    progress:
+      type: number
+      minimum: 0
+      maximum: 100
+    assignedIcvs:
+      type: array
+      items:
+        type: string
+    steps:
+      type: array
+      items:
+        type: object
+    createdAt:
+      type: string
+    createdBy:
+      type: string
+    correlationId:
+      type: string
+WorkflowHistoryPage:
+  type: object
+  required:
+  - items
+  - page
+  - pageSize
+  - total
+  - totalPages
+  - nextCursor
+  - hasMore
+  properties:
+    items:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/Workflow
+    page:
+      type:
+      - integer
+      - 'null'
+    pageSize:
+      type: integer
+      minimum: 1
+      maximum: 100
+    total:
+      type: integer
+      minimum: 0
+    totalPages:
+      type: integer
+      minimum: 0
+    nextCursor:
+      type:
+      - string
+      - 'null'
+    hasMore:
+      type: boolean
+WorkflowDetail:
+  type: object
+  required:
+  - workflow
+  - transitions
+  - hasMore
+  properties:
+    workflow:
+      $ref: ../openapi.yaml#/components/schemas/Workflow
+    transitions:
+      type: array
+      items:
+        $ref: ../openapi.yaml#/components/schemas/WorkflowHistoryEntry
+    hasMore:
+      type: boolean
+WorkflowHistoryEntry:
+  type: object
+  required:
+  - id
+  - workflowId
+  - correlationId
+  - name
+  - module
+  - previousStatus
+  - newStatus
+  - timestamp
+  - actor
+  - metadata
+  properties:
+    id:
+      type: string
+    workflowId:
+      type: string
+    previousStatus:
+      type:
+      - string
+      - 'null'
+    newStatus:
+      $ref: ../openapi.yaml#/components/schemas/WorkflowStatus
+    actor:
+      type: string
+    timestamp:
+      type: string
+    metadata:
+      type: object
+    correlationId:
+      type: string
+    name:
+      type: string
+    module:
+      type: string
+WorkflowActionResult:
+  type: object
+  required:
+  - success
+  - workflowId
+  - status
+  properties:
+    success:
+      type: boolean
+    workflowId:
+      type: string
+    status:
+      $ref: ../openapi.yaml#/components/schemas/WorkflowStatus
+CreateWorkflowRequest:
+  type: object
+  required:
+  - name
+  - module
+  - workflow
+  properties:
+    name:
+      type: string
+      minLength: 1
+      maxLength: 160
+    module:
+      const: max-sport
+    workflow:
+      const: report-generation
+RequeueWorkflowRequest:
+  type: object
+  required:
+  - reason
+  properties:
+    reason:
+      type: string
+      minLength: 1
+      maxLength: 500
+WorkflowMetrics:
+  type: object
+  properties:
+    active:
+      type: integer
+      minimum: 0
+    queued:
+      type: integer
+      minimum: 0
+    completedToday:
+      type: integer
+      minimum: 0
+    failedToday:
+      type: integer
+      minimum: 0
+    running:
+      type: integer
+      minimum: 0
+    review:
+      type: integer
+      minimum: 0
+WorkflowMetricsResponse:
+  $ref: ../openapi.yaml#/components/schemas/WorkflowMetrics
+WorkflowPage:
+  description: Cursor-paginated tracked workflows.
+  allOf:
+  - $ref: ../openapi.yaml#/components/schemas/CursorPage
+  - type: object
+    properties:
+      items:
+        type: array
+        items:
+          $ref: ../openapi.yaml#/components/schemas/Workflow
+ReplaceWorkflowRequest:
+  type: object
+  required:
+  - name
+  - module
+  - status
+  properties:
+    name:
+      type: string
+    module:
+      type: string
+    status:
+      $ref: ../openapi.yaml#/components/schemas/WorkflowStatus
+    progress:
+      type: number
+      minimum: 0
+      maximum: 100
+    assignedIcvs:
+      type: array
+      items:
+        type: string
+  description: Proposed. State changes must obey the lifecycle and executor authorization.
+PatchWorkflowRequest:
+  type: object
+  minProperties: 1
+  properties:
+    name:
+      type: string
+    module:
+      type: string
+    status:
+      $ref: ../openapi.yaml#/components/schemas/WorkflowStatus
+    progress:
+      type: number
+      minimum: 0
+      maximum: 100
+    assignedIcvs:
+      type: array
+      items:
+        type: string
+  description: Proposed. Execution states are controlled by the future executor.

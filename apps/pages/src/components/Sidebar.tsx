@@ -2,7 +2,9 @@ import { useGovernor } from "../layouts/GovernorLayout";
 import { NavLink, Link } from "react-router-dom";
 import { Icon } from "./Icon";
 const links = [
+  ["/beemax", "spark", "BEEMAX"],
   ["/portal/governor", "governance", "Governor console"],
+  ["/portal/mission-control", "dashboard", "Mission Control"],
   ["/portal/ecosystem", "globe", "MAX Universe"],
   ["/portal/institute", "governance", "Institute & USS"],
   ["/portal/intelligence", "spark", "Intelligence"],
@@ -49,7 +51,7 @@ export function Sidebar() {
         {links
           .filter(
             ([to]) =>
-              !["/governance", "/portal/governor"].includes(to) ||
+              !["/governance", "/portal/governor", "/portal/mission-control"].includes(to) ||
               role === "Governor",
           )
           .map(([to, icon, label]) => (

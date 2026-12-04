@@ -1,5 +1,5 @@
 import type { ICV, ICVFeedback } from "./types.js";
-import type { ICVExecutionResult } from "./runtime-types.js";
+import type { ICVExecutionResult } from "./types.js";
 
 function bounded(value: number, label: string): number {
   if (!Number.isFinite(value) || value < 0 || value > 1) throw new Error(`${label} must be between 0 and 1`);

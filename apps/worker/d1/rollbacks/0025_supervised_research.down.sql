@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS _rollback_guard (ok INTEGER NOT NULL CHECK(ok=1));
+DELETE FROM _rollback_guard;
+INSERT INTO _rollback_guard SELECT CASE WHEN (SELECT COUNT(*) FROM icv_capabilities)=0 AND (SELECT COUNT(*) FROM supervised_research)=0 AND (SELECT COUNT(*) FROM workflow_results)=0 THEN 1 ELSE 0 END;
+DROP TABLE _rollback_guard;
+DROP TRIGGER IF EXISTS supervised_requeue;
+DROP TABLE supervised_transition_guard;
+DROP TABLE workflow_results;
+DROP TABLE supervised_research;
+DROP TABLE icv_capabilities;
+DELETE FROM d1_migrations WHERE name='0025_supervised_research.sql';

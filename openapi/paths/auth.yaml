@@ -1,0 +1,77 @@
+# coderabbit-ai-generated:v1
+path_auth_login:
+  post:
+    tags:
+    - Authentication
+    summary: Login session
+    x-implementation-status: planned
+    responses:
+      '200':
+        description: Planned success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/LoginResponse
+            example:
+              accessToken: example-access
+              refreshToken: example-refresh
+              expiresIn: 900
+              role: governor
+              permissions:
+              - '*'
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/LoginRequest
+          example:
+            email: governor@example.invalid
+            password: example-only
+    operationId: postAuthLogin
+    description: Login session.
+path_auth_refresh:
+  post:
+    tags:
+    - Authentication
+    summary: Refresh session
+    x-implementation-status: planned
+    responses:
+      '200':
+        description: Planned success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/LoginResponse
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/RefreshRequest
+          example:
+            refreshToken: synthetic-refresh-token
+    operationId: postAuthRefresh
+    description: Refresh session.
+path_auth_revoke:
+  post:
+    tags:
+    - Authentication
+    summary: Revoke session
+    x-implementation-status: planned
+    responses:
+      '200':
+        description: Planned revocation
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/RevokeRequest
+          example:
+            sessionId: synthetic-session-id
+    operationId: postAuthRevoke
+    description: Revoke session.
+    x-required-role: staff

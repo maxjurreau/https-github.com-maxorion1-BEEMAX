@@ -12,3 +12,18 @@ export * from "./runtime/index.js";
 export * from "./orchestration/index.js";
 export * from "./providers/index.js";
 export * from "./tools/index.js";
+export { bemaxApi } from "./api.js";
+// Resolve colliding names explicitly while retaining access to both implementations.
+export { MemoryExtractor, MemoryConsolidator, MemoryLinker } from "./memory-consolidation/index.js";
+export { MemoryExtractor as LegacyMemoryExtractor, MemoryLinker as LegacyMemoryLinker } from "./memory/consolidation.js";
+export type { MemoryNode } from "./memory-graph/types.js";
+export type { MemoryNode as ConsolidatedMemoryNode } from "./memory-consolidation/types.js";
+export { D1MemoryRepository } from "./retrieval/d1-repository.js";
+export { D1MemoryRepository as ConsolidationMemoryRepository } from "./memory-consolidation/repository.js";
+export type { MemoryRepository } from "./retrieval/repository.js";
+export type { MemoryRepository as ConsolidationMemoryRepositoryContract } from "./memory-consolidation/types.js";
+export type { EmbeddingProvider } from "./retrieval/embeddings.js";
+export { VectorSearch } from "./retrieval/vector-search.js";
+export { VectorSearch as EmbeddingVectorSearch } from "./embeddings/vector-search.js";
+export { ToolRegistry } from "./orchestration/tools.js";
+export { BemaxToolRegistry } from "./tools/registry.js";
