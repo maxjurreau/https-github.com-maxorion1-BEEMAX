@@ -1,4 +1,21 @@
-import type { ICV } from "./types.js";
+export type ICVRole = "marketplace" | "governance" | "simulation" | "reasoning" | "sports" | "science" | "legal" | "custom";
+
+export interface ICV {
+  id: string;
+  name: string;
+  role: ICVRole;
+  version: string;
+  objectives: string[];
+  capabilities: string[];
+  confidence: number;
+  effectiveness: number;
+  memoryIds: string[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Capability { id: string; name: string; domain: string; maturity: number }
+export interface ICVFeedback { icvId: string; effectiveness: number; confidence?: number; memoryIds?: string[]; observedAt?: string }
 
 export type ICVLifecycleState = "registered" | "training" | "validated" | "certified" | "deployed" | "suspended";
 export interface ICVRegistration extends ICV { state: ICVLifecycleState }

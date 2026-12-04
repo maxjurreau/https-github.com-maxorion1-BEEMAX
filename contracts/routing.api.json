@@ -1,0 +1,82 @@
+{
+  "version": "1.0",
+  "endpoint": "/api/router",
+  "method": "POST",
+  "authentication": "Authenticated Governor; user_id, if supplied, must match the authenticated staff identity.",
+  "request": {
+    "request_id": "UUID (optional; server generates when omitted)",
+    "user_id": "string (optional; must match authenticated staff identity)",
+    "timestamp": "UTC ISO 8601 timestamp (optional)",
+    "message": "string (required; 1\u20134000 characters)",
+    "context": {
+      "active_module": "string (optional)",
+      "active_icv": "string (optional)",
+      "conversation_id": "string (optional)"
+    }
+  },
+  "success_envelope": {
+    "requestId": "uuid",
+    "timestamp": "iso8601",
+    "data": {
+      "intent": {
+        "name": "string",
+        "confidence": "number or null (not calibrated)",
+        "domain": "string",
+        "action": "string"
+      },
+      "routing": {
+        "target_module": "string",
+        "target_icv": [
+          "string"
+        ],
+        "workflow": "string"
+      },
+      "response": {
+        "status": "proposed",
+        "correlation_id": "uuid",
+        "execution_path": []
+      }
+    }
+  },
+  "unrecognised": {
+    "intent": null,
+    "routing": null,
+    "response": {
+      "status": "unrecognised",
+      "correlation_id": "uuid",
+      "execution_path": []
+    }
+  },
+  "error_envelope": {
+    "requestId": "uuid",
+    "timestamp": "iso8601",
+    "error": {
+      "code": "string",
+      "message": "string"
+    }
+  },
+  "example": {
+    "message": "Build a sports scouting report",
+    "intent": {
+      "name": "create_report",
+      "confidence": null,
+      "domain": "max-sport",
+      "action": "scouting_report"
+    },
+    "routing": {
+      "target_module": "max-sport",
+      "target_icv": [
+        "research-icv",
+        "analysis-icv",
+        "writer-icv",
+        "review-icv"
+      ],
+      "workflow": "report-generation"
+    }
+  },
+  "notes": [
+    "A route is a proposal only: it does not execute a workflow or grant permissions.",
+    "Context is informational and does not authorise or select an execution target.",
+    "Statuses, capabilities and permissions in registry declarations are not runtime evidence or grants."
+  ]
+}

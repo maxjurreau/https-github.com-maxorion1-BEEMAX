@@ -1,6 +1,7 @@
 import type { ICVRegistry } from "../icvs/runtime/registry.js";
 import type { ICVExecutionService } from "../icvs/runtime/execution.js";
 import type { ICVTask, ICVExecutionResult } from "../icvs/runtime/types.js";
+import type { MeshTransferResult } from "./packets.js";
 
 export class MeshRouter {
   constructor(private readonly registry: ICVRegistry) {}

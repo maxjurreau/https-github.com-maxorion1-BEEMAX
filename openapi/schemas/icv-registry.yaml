@@ -1,0 +1,28 @@
+# coderabbit-ai-generated:v1
+RegistryCreateICV:
+  type: object
+  additionalProperties: false
+  required: [name, role, domain]
+  properties:
+    id: { type: string, pattern: '^[A-Za-z0-9_-]{1,120}$' }
+    name: { type: string, minLength: 1, maxLength: 160 }
+    role: { type: string, minLength: 1, maxLength: 120 }
+    domain: { type: string, minLength: 1, maxLength: 120 }
+    supervisor: { type: [string, 'null'], minLength: 1, maxLength: 120 }
+    description: { type: [string, 'null'], minLength: 1, maxLength: 2000 }
+    permissions: { type: array, maxItems: 32, items: { type: string, minLength: 1, maxLength: 120 } }
+    memoryScopes: { type: array, maxItems: 32, items: { type: string, minLength: 1, maxLength: 120 } }
+    toolAccess: { type: array, maxItems: 32, items: { type: string, minLength: 1, maxLength: 120 } }
+RegistryUpdateICV:
+  type: object
+  minProperties: 1
+  additionalProperties: false
+  properties:
+    name: { type: string, minLength: 1, maxLength: 160 }
+    role: { type: string, minLength: 1, maxLength: 120 }
+    domain: { type: string, minLength: 1, maxLength: 120 }
+    supervisor: { type: [string, 'null'], minLength: 1, maxLength: 120 }
+    description: { type: [string, 'null'], minLength: 1, maxLength: 2000 }
+    permissions: { type: array, maxItems: 32, items: { type: string, minLength: 1, maxLength: 120 } }
+    memoryScopes: { type: array, maxItems: 32, items: { type: string, minLength: 1, maxLength: 120 } }
+    toolAccess: { type: array, maxItems: 32, items: { type: string, minLength: 1, maxLength: 120 } }

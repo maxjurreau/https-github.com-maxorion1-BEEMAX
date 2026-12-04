@@ -1,0 +1,553 @@
+# coderabbit-ai-generated:v1
+path_icvs:
+  get:
+    summary: Read ICV host runtime
+    security:
+    - bearerAuth: []
+    responses:
+      '503':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/RuntimeUnavailable
+      '401':
+        description: Authentication required
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/CursorParam
+    - $ref: ../openapi.yaml#/components/parameters/LimitParam
+    x-implementation-status: implemented
+    tags:
+    - ICVs
+    description: Existing host runtime endpoint. The Worker has no ICV host binding;
+      the administrative registry design is proposed separately.
+    x-required-role: staff
+    operationId: getIcvs
+  post:
+    summary: Register an ICV
+    security:
+    - bearerAuth: []
+    responses:
+      '201':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+            examples:
+              created:
+                $ref: ../openapi.yaml#/components/examples/CreateICVResponseExample
+              full:
+                $ref: ../openapi.yaml#/components/examples/ICVExample
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ValidationError
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/ForbiddenExample
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/CreateICVRequest
+          example:
+            name: Sports Analytics ICV
+            role: analysis
+            domain: max-sport
+            description: Sports analytics specialist
+            supervisor: bemax
+            permissions:
+            - read
+            - analyze
+            memoryScopes:
+            - sports
+            - simulation
+            toolAccess:
+            - max-sim
+            - knowledge-layer
+          examples:
+            synthetic:
+              $ref: ../openapi.yaml#/components/examples/CreateICVRequestExample
+    x-implementation-status: planned
+    tags:
+    - ICVs
+    x-required-permissions:
+    - icv.write
+    operationId: postIcvs
+    description: Register an ICV.
+path_icvs_icvId:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+  get:
+    summary: Read ICV host runtime
+    security:
+    - bearerAuth: []
+    responses:
+      '503':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/RuntimeUnavailable
+      '401':
+        description: Authentication required
+    x-implementation-status: implemented
+    tags:
+    - ICVs
+    description: Existing host runtime endpoint. The Worker has no ICV host binding;
+      the administrative registry design is proposed separately.
+    x-required-role: staff
+    operationId: getIcvsIcvId
+  put:
+    summary: Replace an ICV registration
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/ReplaceICVRequest
+          example:
+            name: Sports Analytics ICV
+            role: analysis
+            domain: max-sport
+            status: active
+            permissions:
+            - read
+            - analyze
+    x-implementation-status: planned
+    tags:
+    - ICVs
+    x-required-permissions:
+    - icv.write
+    operationId: putIcvsIcvId
+    description: Proposed full replacement of the administrative registration.
+  delete:
+    summary: Archive an ICV registration
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - ICVs
+    operationId: deleteIcvsIcvId
+    description: Archive an ICV registration.
+    x-required-permissions:
+    - icv.write
+  patch:
+    summary: Partially update an ICV registration
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/PatchICVRequest
+          examples:
+            suspend:
+              value:
+                status: suspended
+            permissions:
+              value:
+                permissions:
+                - read
+            memoryScopes:
+              value:
+                memoryScopes:
+                - sports
+                - simulation
+                - history
+    x-implementation-status: planned
+    tags:
+    - ICVs
+    x-required-permissions:
+    - icv.write
+    operationId: patchIcvsIcvId
+    description: Proposed partial administrative update.
+path_icvs_icvId_activate:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+  post:
+    summary: Activate an ICV registration
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - ICVs
+    operationId: postIcvsIcvIdActivate
+    description: Activate an ICV registration.
+    x-required-permissions:
+    - icv.write
+path_icvs_icvId_suspend:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+  post:
+    summary: Suspend an ICV registration
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - ICVs
+    operationId: postIcvsIcvIdSuspend
+    description: Suspend an ICV registration.
+    x-required-permissions:
+    - icv.write
+path_icvs_icvId_archive:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+  post:
+    summary: Archive an ICV registration
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - ICVs
+    operationId: postIcvsIcvIdArchive
+    description: Archive an ICV registration.
+    x-required-permissions:
+    - icv.write
+path_icvs_icvId_lifecycle:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+  get:
+    summary: List ICV administrative lifecycle events
+    security:
+    - bearerAuth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/LifecyclePage
+      '400':
+        description: Invalid request or transition
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '401':
+        description: Unauthenticated
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+    x-implementation-status: planned
+    tags:
+    - ICVs
+    operationId: getIcvsIcvIdLifecycle
+    description: List ICV administrative lifecycle events.
+    x-required-permissions:
+    - icv.read
+path_icvs_metrics:
+  get:
+    tags:
+    - ICVs
+    summary: ICV metrics
+    description: Proposed contract. This route is not implemented.
+    x-implementation-status: planned
+    x-required-role: Governor
+    responses:
+      '200':
+        description: Proposed success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICVMetricsResponse
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/ICVMetricsExample
+    operationId: getIcvsMetrics
+    security:
+    - bearerAuth: []
+    x-required-permissions:
+    - icv.read

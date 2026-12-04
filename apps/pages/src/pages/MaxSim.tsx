@@ -5,7 +5,7 @@ import { MaxSimTree } from "../components/max-sim/MaxSimTree";
 import type { MaxSimResponse } from "../types/maxSim";
 import "../components/max-sim/max-sim.css";
 
-export default function MaxSim() {
+export default function MaxSim({ embedded = false }: { embedded?: boolean }) {
   const [gameId, setGameId] = useState("");
   const [submittedGameId, setSubmittedGameId] = useState("");
   const [state, setState] = useState<{ data?: MaxSimResponse; loading: boolean; error?: string }>({ loading: false });
@@ -31,7 +31,7 @@ export default function MaxSim() {
       <div className="page-heading">
         <div>
           <div className="eyebrow">MAX SIM · RECORDED EVIDENCE</div>
-          <h1>Scenario branches<span className="title-dot">.</span></h1>
+          {embedded ? <h2>Scenario branches<span className="title-dot">.</span></h2> : <h1>Scenario branches<span className="title-dot">.</span></h1>}
           <p>View the latest completed scenario tree stored for a game. No live feed or prediction is implied.</p>
         </div>
       </div>

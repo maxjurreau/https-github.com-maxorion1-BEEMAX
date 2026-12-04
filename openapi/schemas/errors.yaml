@@ -1,0 +1,69 @@
+# coderabbit-ai-generated:v1
+ErrorResponse:
+  type: object
+  required:
+  - code
+  - message
+  - correlationId
+  properties:
+    code:
+      type: string
+    message:
+      type: string
+    correlationId:
+      type: string
+    details:
+      type: object
+  description: Planned common error schema; existing non-authorization errors use
+    ApiError.
+ValidationError:
+  allOf:
+  - $ref: ../openapi.yaml#/components/schemas/ErrorResponse
+  - type: object
+    properties:
+      fieldErrors:
+        type: array
+        items:
+          type: object
+          properties:
+            field:
+              type: string
+            reason:
+              type: string
+ApiError:
+  type: object
+  required:
+  - error
+  properties:
+    error:
+      type: string
+AuthorizationError:
+  type: object
+  required:
+  - error
+  - code
+  - message
+  - correlationId
+  properties:
+    error:
+      type: string
+    code:
+      type: string
+      enum:
+      - AUTH_001
+      - AUTHZ_002
+      - AUTHZ_003
+    message:
+      type: string
+    correlationId:
+      type: string
+RuntimeUnavailable:
+  type: object
+  required:
+  - error
+  - status
+  properties:
+    error:
+      type: string
+    status:
+      const: UNCONFIGURED

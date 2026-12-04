@@ -96,9 +96,23 @@ Required secrets:
 
 The repository documentation is organized as follows:
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:0ea41c68080f58d5d5922cf9f32f3e73a33be8e0541e028c14424bd2f900c1f6 -->
+
 - `docs/architecture/README.md` — architecture overview and source-of-truth document set
+- [`docs/MAX_ECOSYSTEM_OVERVIEW.md`](docs/MAX_ECOSYSTEM_OVERVIEW.md) — BEEMAX and Portal-OS1 ecosystem overview and organising map
+
+<!-- /coderabbit-ai-generated:v1 -->
 - `docs/PORTAL_OS1_ARCHITECTURE_AUTHORITY.md` — architecture authority and review criteria
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:79859a421816ebac53df99046d5d07dce12c9c305f74c8ec0167a72a6b93422e -->
+
 - `docs/architecture/provider-adapters.md` — provider contracts and lifecycle states
+- `docs/architecture/beemax-foundation-model.md` — direction for an owned BEEMAX model and its current gaps
+
+<!-- /coderabbit-ai-generated:v1 -->
 - `docs/architecture/simulation-models.md` — simulation registration and replay requirements
 - `docs/architecture/institute-policies.md` — governance and policy controls
 - `docs/architecture/deployment-readiness.md` — production readiness, secrets, monitoring, and recovery
@@ -169,3 +183,5 @@ See the project docs and architecture requirements before introducing changes. T
 ## Summary
 
 Portal-OS1 is the operating system layer for the MAX Institute ecosystem: a governed runtime for intelligence, identity, simulation, operations, and secure deployment. It is designed to preserve lineage, auditability, and recovery while operationalizing a living, measurable universe.
+For Workers AI setup, see docs/bemax/workers-ai-setup.md..
+MAX !THE FUTURE, IS RIGHT NOW !

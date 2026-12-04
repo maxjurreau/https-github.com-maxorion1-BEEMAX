@@ -1,0 +1,12 @@
+{
+  "id": "report-generation",
+  "sequence": [
+    "research-icv",
+    "analysis-icv",
+    "writer-icv",
+    "review-icv"
+  ],
+  "aggregation": "sequential",
+  "output": "report",
+  "status": "planned"
+}

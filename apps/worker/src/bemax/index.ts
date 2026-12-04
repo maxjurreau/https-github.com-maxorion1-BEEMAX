@@ -1,4 +1,5 @@
 export * from "./memory/index.js";
+export { bemaxApi } from "./legacy-api.js";
 export * from "./memory/consolidation.js";
 export * from "./memory-consolidation/index.js";
 export * from "./conversation/index.js";
@@ -12,3 +13,18 @@ export * from "./runtime/index.js";
 export * from "./orchestration/index.js";
 export * from "./providers/index.js";
 export * from "./tools/index.js";
+
+// Name the competing implementations explicitly while keeping both available.
+export { MemoryConsolidator, MemoryExtractor, MemoryLinker } from "./memory-consolidation/index.js";
+export { MemoryExtractor as LegacyMemoryExtractor, MemoryLinker as LegacyMemoryLinker } from "./memory/consolidation.js";
+export type { MemoryConsolidator as LegacyMemoryConsolidator } from "./memory/consolidation.js";
+export type { MemoryNode } from "./memory-graph/types.js";
+export type { MemoryNode as ConsolidatedMemoryNode, MemoryRepository as ConsolidatedMemoryRepository } from "./memory-consolidation/types.js";
+export { D1MemoryRepository } from "./retrieval/d1-repository.js";
+export { D1MemoryRepository as ConsolidationD1MemoryRepository } from "./memory-consolidation/repository.js";
+export type { MemoryRepository } from "./retrieval/repository.js";
+export type { EmbeddingProvider } from "./embeddings/provider.js";
+export { VectorSearch } from "./retrieval/vector-search.js";
+export { VectorSearch as EmbeddingVectorSearch } from "./embeddings/vector-search.js";
+export { ToolRegistry } from "./orchestration/tools.js";
+export { ToolRegistry as BemaxToolRegistryAlias } from "./tools/registry.js";

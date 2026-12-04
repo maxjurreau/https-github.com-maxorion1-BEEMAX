@@ -1,0 +1,54 @@
+# coderabbit-ai-generated:v1
+extends: spectral:oas
+functionsDir: ./spectral/functions
+functions:
+  - require-rbac
+  - governor-role-required
+  - authorization-errors-required
+rules:
+  operation-summary-required:
+    description: Operations must have a summary.
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      field: summary
+      function: truthy
+  operation-tags-required:
+    description: Operations must have tags.
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      field: tags
+      function: truthy
+  operation-id-required:
+    description: Operations must have an operationId.
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      field: operationId
+      function: truthy
+  authorization-errors-required:
+    description: Implemented Governor APIs must document authentication and authorization denials.
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      function: authorization-errors-required
+  governor-role-required:
+    description: Governor paths must declare the Governor role.
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      function: governor-role-required
+  rbac-required:
+    description: Protected operations must declare a role or permissions.
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      function: require-rbac
+  info-contact: off
+  info-description: off
+  license-url: off
+  openapi-tags: off
+  operation-description: off
+  operation-success-response: off
+  oas3-api-servers: off

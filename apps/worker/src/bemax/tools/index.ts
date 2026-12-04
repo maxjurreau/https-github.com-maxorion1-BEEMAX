@@ -8,3 +8,5 @@ export * from "./max-sim.js";
 export * from "./max-sim-tool.js";
 export * from "./selector.js";
 export * from "./tool-selector.js";
+export { ToolSelector } from "./tool-selector.js";
+export { ToolSelector as LegacyToolSelector } from "./selector.js";

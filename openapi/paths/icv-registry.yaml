@@ -1,0 +1,378 @@
+# coderabbit-ai-generated:v1
+path_registry_icvs:
+  get:
+    summary: List ICV registrations
+    description: Governor-only administrative registration; it is not evidence that an ICV is deployed.
+    tags: [ICVs]
+    operationId: getRegistryIcvs
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /registry/icvs
+      status: 200
+    x-requires-pagination: true
+    parameters:
+    - name: cursor
+      in: query
+      description: Last registration ID from the previous page; ordered by ID.
+      schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,120}$' }
+    - name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+    responses:
+      '200':
+        description: Contract sample response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/IcvPage
+      '400':
+        description: Invalid input
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '404':
+        description: Registration not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Registry unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+  post:
+    summary: Create an inactive ICV registration
+    description: Governor-only administrative registration; it is not evidence that an ICV is deployed.
+    tags: [ICVs]
+    operationId: postRegistryIcvs
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /registry/icvs
+      status: 400
+      body: {}
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/RegistryCreateICV
+          example:
+            name: Research ICV
+            role: research
+            domain: global
+            supervisor: bemax
+    responses:
+      '400':
+        description: Contract sample response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '201':
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '404':
+        description: Registration not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Registry unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+path_registry_icv:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+  get:
+    summary: Get an ICV registration
+    description: Governor-only administrative registration; it is not evidence that an ICV is deployed.
+    tags: [ICVs]
+    operationId: getRegistryIcv
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /registry/icvs/missing
+      status: 404
+    responses:
+      '404':
+        description: Contract sample response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '400':
+        description: Invalid input
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Registry unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+  patch:
+    summary: Update ICV metadata
+    description: Governor-only administrative registration; it is not evidence that an ICV is deployed.
+    tags: [ICVs]
+    operationId: patchRegistryIcv
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /registry/icvs/missing
+      status: 400
+      body: {}
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/RegistryUpdateICV
+          example:
+            name: Research ICV
+            role: research
+            domain: global
+            supervisor: bemax
+    responses:
+      '400':
+        description: Contract sample response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '404':
+        description: Registration not found
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Registry unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+path_registry_icv_activate:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+  post:
+    summary: Activate an ICV registration
+    description: Governor-only administrative registration; it is not evidence that an ICV is deployed.
+    tags: [ICVs]
+    operationId: postRegistryIcvActivate
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /registry/icvs/missing/activate
+      status: 404
+    responses:
+      '404':
+        description: Contract sample response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '400':
+        description: Invalid input
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Registry unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+path_registry_icv_suspend:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+  post:
+    summary: Suspend an ICV registration
+    description: Governor-only administrative registration; it is not evidence that an ICV is deployed.
+    tags: [ICVs]
+    operationId: postRegistryIcvSuspend
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /registry/icvs/missing/suspend
+      status: 404
+    responses:
+      '404':
+        description: Contract sample response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '400':
+        description: Invalid input
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Registry unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+path_registry_icv_archive:
+  parameters:
+  - name: icvId
+    in: path
+    required: true
+    schema:
+      type: string
+  post:
+    summary: Archive an ICV registration
+    description: Governor-only administrative registration; it is not evidence that an ICV is deployed.
+    tags: [ICVs]
+    operationId: postRegistryIcvArchive
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /registry/icvs/missing/archive
+      status: 404
+    responses:
+      '404':
+        description: Contract sample response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ICV
+      '400':
+        description: Invalid input
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Registry unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden

@@ -55,6 +55,10 @@ export async function staffIdentity(
   const header = request.headers.get("Authorization") ?? "";
   if (!header.startsWith("Bearer ") || header.length > 4096) return null;
   const token = header.slice(7);
+  // Repository bootstrap credentials are public and must never authenticate remotely.
+  const allowBootstrap = isLocalDevelopmentRequest(request) && env.ENV?.toLowerCase() !== "production" && env.ENVIRONMENT?.toLowerCase() !== "production";
+  const isBootstrap = BOOTSTRAP_TOKENS.some((entry) => token === entry.token);
+  if (isBootstrap && !allowBootstrap) return null;
 
   if (
     token === DEV_BYPASS_TOKEN &&
@@ -73,16 +77,16 @@ export async function staffIdentity(
     return { id: "governor", role: "Governor" };
 
   if (!env.STAFF_CREDENTIALS) {
-    return bootstrapStaffIdentity(token);
+    return allowBootstrap ? bootstrapStaffIdentity(token) : null;
   }
 
   let configured: unknown;
   try {
     configured = JSON.parse(env.STAFF_CREDENTIALS);
   } catch {
-    return bootstrapStaffIdentity(token);
+    return allowBootstrap ? bootstrapStaffIdentity(token) : null;
   }
-  if (!Array.isArray(configured) || configured.length > 100) return bootstrapStaffIdentity(token);
+  if (!Array.isArray(configured) || configured.length > 100) return allowBootstrap ? bootstrapStaffIdentity(token) : null;
   for (const entry of configured) {
     if (
       entry &&
@@ -95,7 +99,7 @@ export async function staffIdentity(
     )
       return { id: entry.id, role: entry.role };
   }
-  return bootstrapStaffIdentity(token);
+  return allowBootstrap ? bootstrapStaffIdentity(token) : null;
 }
 export async function protectPortal(
   request: Request,

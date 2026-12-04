@@ -1,0 +1,704 @@
+# coderabbit-ai-generated:v1
+path_security_alerts:
+  get:
+    tags:
+    - Security
+    summary: List alerts
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/alerts
+      status: 200
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/AlertList
+            example:
+              items:
+              - id: sec-1
+                category: token_reuse
+                severity: critical
+                status: open
+                count: 2
+                eventCount: 2
+                threshold: 1
+                firstSeen: '2026-12-01T10:00:00Z'
+                lastSeen: '2026-12-01T10:15:00Z'
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+    x-planned-permissions:
+    - security.read
+    x-planned-pagination: Signed cursor pagination; existing response and ordering
+      remain in place until implemented.
+    operationId: getSecurityAlerts
+    description: List alerts.
+    security:
+    - bearerAuth: []
+path_security_escalations:
+  get:
+    tags:
+    - Security
+    summary: List escalations
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/escalations
+      status: 200
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/EscalationList
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+    operationId: getSecurityEscalations
+    description: List escalations.
+    security:
+    - bearerAuth: []
+path_security_metrics:
+  get:
+    tags:
+    - Security
+    summary: Read security metrics
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/metrics
+      status: 200
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/SecuritySummary
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+    operationId: getSecurityMetrics
+    description: Read security metrics.
+    security:
+    - bearerAuth: []
+path_security_audit:
+  get:
+    tags:
+    - Security
+    summary: List security events
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/audit
+      status: 200
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/SecurityAuditPage
+            example:
+              items:
+              - id: audit-1
+                type: permission_denied
+                actor: user-researcher
+                role: researcher
+                resource: workflow.requeue
+                details: insufficient_permissions
+                createdAt: '2026-12-01T10:00:00Z'
+              nextCursor: null
+              hasMore: false
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+    parameters:
+    - name: eventType
+      in: query
+      schema:
+        type: string
+    - name: actor
+      in: query
+      schema:
+        type: string
+    - name: role
+      in: query
+      schema:
+        type: string
+    - name: resource
+      in: query
+      schema:
+        type: string
+    - name: startDate
+      in: query
+      schema:
+        type: string
+        format: date-time
+    - name: endDate
+      in: query
+      schema:
+        type: string
+        format: date-time
+    - $ref: ../openapi.yaml#/components/parameters/CursorParam
+    - $ref: ../openapi.yaml#/components/parameters/LimitParam
+    operationId: getSecurityAudit
+    description: List security events.
+    x-requires-pagination: true
+    security:
+    - bearerAuth: []
+path_security_export:
+  get:
+    tags:
+    - Security
+    summary: Export security events
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/export
+      status: 200
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/SecurityAuditPage
+          text/csv:
+            schema:
+              type: string
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+    parameters:
+    - name: eventType
+      in: query
+      schema:
+        type: string
+    - name: actor
+      in: query
+      schema:
+        type: string
+    - name: role
+      in: query
+      schema:
+        type: string
+    - name: resource
+      in: query
+      schema:
+        type: string
+    - name: startDate
+      in: query
+      schema:
+        type: string
+        format: date-time
+    - name: endDate
+      in: query
+      schema:
+        type: string
+        format: date-time
+    - name: format
+      in: query
+      schema:
+        type: string
+        enum:
+        - json
+        - csv
+        default: json
+    description: Exports at most 1000 events and rejects larger results; filters must
+      be narrowed.
+    operationId: getSecurityExport
+    security:
+    - bearerAuth: []
+path_security_alerts_id:
+  parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  get:
+    tags:
+    - Security
+    summary: Get an alert
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/alerts/missing
+      status: 404
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/SecurityAlert
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/SecurityAlertExample
+    operationId: getSecurityAlertsId
+    description: Get an alert.
+    security:
+    - bearerAuth: []
+path_security_alerts_id_acknowledge:
+  parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    tags:
+    - Security
+    summary: Acknowledge an alert
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/alerts/missing/acknowledge
+      status: 404
+      body: {}
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/AlertActionResult
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/AlertActionRequest
+          example:
+            notes: Investigation started
+    operationId: postSecurityAlertsIdAcknowledge
+    description: Acknowledge an alert.
+    security:
+    - bearerAuth: []
+path_security_alerts_id_assign:
+  parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    tags:
+    - Security
+    summary: Assign an alert
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/alerts/missing/assign
+      status: 404
+      body:
+        assignedTo: governor
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/AlertActionResult
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/AssignAlertRequest
+          example:
+            assignedTo: governor
+    operationId: postSecurityAlertsIdAssign
+    description: Assign an alert.
+    security:
+    - bearerAuth: []
+path_security_alerts_id_investigate:
+  parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    tags:
+    - Security
+    summary: Investigate an alert
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/alerts/missing/investigate
+      status: 404
+      body: {}
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/AlertActionResult
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/AlertActionRequest
+          example:
+            notes: Investigating
+    operationId: postSecurityAlertsIdInvestigate
+    description: Investigate an alert.
+    security:
+    - bearerAuth: []
+path_security_alerts_id_resolve:
+  parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    tags:
+    - Security
+    summary: Resolve an alert
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/alerts/missing/resolve
+      status: 404
+      body:
+        resolutionNotes: Reviewed
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/AlertActionResult
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/ResolveAlertRequest
+          example:
+            resolutionNotes: Reviewed
+    x-planned-permissions:
+    - security.resolve
+    operationId: postSecurityAlertsIdResolve
+    description: Resolve an alert.
+    security:
+    - bearerAuth: []
+path_security_alerts_id_archive:
+  parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+      minLength: 1
+      maxLength: 120
+  post:
+    tags:
+    - Security
+    summary: Archive an alert
+    x-implementation-status: implemented
+    x-required-role: Governor
+    x-contract-test:
+      path: /security/alerts/missing/archive
+      status: 404
+      body: {}
+    responses:
+      '404':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthorized
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '409':
+        description: State conflict
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '503':
+        description: Service unavailable
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/ApiError
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/AlertActionResult
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            $ref: ../openapi.yaml#/components/schemas/AlertActionRequest
+          example: {}
+    operationId: postSecurityAlertsIdArchive
+    description: Archive an alert.
+    security:
+    - bearerAuth: []
+path_security_retention:
+  get:
+    tags:
+    - Security
+    summary: Read retention policy
+    description: Proposed contract. This route is not implemented.
+    x-implementation-status: planned
+    x-required-role: Governor
+    responses:
+      '200':
+        description: Proposed success
+        content:
+          application/json:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/Retention
+            examples:
+              synthetic:
+                $ref: ../openapi.yaml#/components/examples/RetentionExample
+    operationId: getSecurityRetention
+    security:
+    - bearerAuth: []
+path_security_retention_run:
+  post:
+    tags:
+    - Security
+    summary: Run retention job
+    description: Proposed contract. This route is not implemented. Automatic purging
+      is not configured; an archive destination and policy are required.
+    x-implementation-status: planned
+    x-required-role: Governor
+    responses:
+      '200':
+        description: Proposed success
+    operationId: postSecurityRetentionRun
+    security:
+    - bearerAuth: []

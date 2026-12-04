@@ -1,0 +1,7 @@
+{
+  "healthy": "#00FF88",
+  "warning": "#FFC107",
+  "error": "#FF4444",
+  "offline": "#777777",
+  "unknown": "#9AA0A6"
+}

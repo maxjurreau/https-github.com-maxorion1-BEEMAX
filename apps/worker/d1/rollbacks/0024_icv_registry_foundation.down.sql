@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS _rollback_guard (ok INTEGER NOT NULL CHECK(ok=1));
+DELETE FROM _rollback_guard;
+INSERT INTO _rollback_guard SELECT CASE WHEN (SELECT COUNT(*) FROM icv_registry)=0 AND (SELECT COUNT(*) FROM icv_lifecycle_events)=0 AND (SELECT COUNT(*) FROM icv_assignments)=0 THEN 1 ELSE 0 END;
+DROP TABLE _rollback_guard;
+DROP TRIGGER IF EXISTS icv_archived_immutable;
+DROP TRIGGER IF EXISTS icv_assignment_completed_immutable;
+DROP TRIGGER IF EXISTS icv_assignment_identity_guard;
+DROP TRIGGER IF EXISTS icv_assignment_readiness_guard;
+DROP TRIGGER IF EXISTS icv_assignment_transition_guard;
+DROP TRIGGER IF EXISTS icv_assignment_guard;
+DROP TRIGGER IF EXISTS icv_lifecycle_update;
+DROP TRIGGER IF EXISTS icv_lifecycle_guard;
+DROP TRIGGER IF EXISTS icv_lifecycle_create;
+DROP TABLE icv_assignments;
+DROP TABLE icv_lifecycle_events;
+DROP TABLE icv_registry;
+DELETE FROM d1_migrations WHERE name='0024_icv_registry_foundation.sql';
